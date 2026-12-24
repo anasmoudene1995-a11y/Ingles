@@ -1,0 +1,294 @@
+/* ============================
+   ESL Fast - Prototype Web
+   ============================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f3eadc;
+    color: #222222;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 414px;
+    height: 100vh;
+    background: #f3eadc;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.app-header {
+    background: #007EFF;
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-header h1 {
+    font-size: 18px;
+    flex: 1;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+/* Home screen */
+.home-screen {
+    flex: 1;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.logo {
+    font-size: 64px;
+    margin-bottom: 24px;
+}
+
+.home-screen h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #222222;
+}
+
+.home-screen p {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn {
+    padding: 14px 24px;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #007EFF;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #005BB5;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #007EFF;
+    border: 2px solid #007EFF;
+}
+
+.btn-outline:hover {
+    background: rgba(0, 126, 255, 0.1);
+}
+
+.btn-full {
+    margin-top: 20px;
+}
+
+/* Generic screens */
+.screen-content {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.card-icon {
+    font-size: 32px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3eadc;
+    border-radius: 12px;
+}
+
+.card-info h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222222;
+    margin-bottom: 4px;
+}
+
+.card-info p {
+    font-size: 14px;
+    color: #666666;
+}
+
+.card-arrow {
+    font-size: 20px;
+    color: #007EFF;
+    margin-left: auto;
+}
+
+/* Audio player */
+.audio-player {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.audio-label {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.audio-player audio {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.audio-status {
+    font-size: 12px;
+    color: #007EFF;
+    font-weight: 600;
+}
+
+/* Dialogue */
+.dialogue-content {
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.dialogue-content p {
+    margin-bottom: 16px;
+}
+
+/* Lesson tools */
+.tools-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.tool-btn {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    border: 1px solid #e1d9cc;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tool-btn:hover {
+    background: #f3eadc;
+}
+
+.lesson-text {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    line-height: 1.8;
+    font-size: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.points-badge {
+    font-size: 14px;
+    color: #007EFF;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+    background: white;
+    border-top: 1px solid #e1d9cc;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    flex-shrink: 0;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #666666;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-item.active {
+    color: #007EFF;
+}

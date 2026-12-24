@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESL Fast - Dialogue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <a href="conversations.html" class="back">←</a>
+            <h1>I Live in Pasadena</h1>
+        </header>
+
+        <main class="screen-content">
+            <div class="audio-player">
+                <div class="audio-label">Écouter le dialogue</div>
+                <audio controls id="dialogueAudio">
+                    <source src="https://www.eslfast.com/easydialogs/audio/dailylife001.mp3" type="audio/mpeg">
+                    Votre navigateur ne supporte pas l'audio.
+                </audio>
+                <div class="audio-status" id="audioStatus">Prêt</div>
+            </div>
+
+            <div class="dialogue-content">
+                <p><strong>A:</strong> Where do you live?</p>
+                <p><strong>B:</strong> I live in Pasadena.</p>
+                <p><strong>A:</strong> Where is Pasadena?</p>
+                <p><strong>B:</strong> It's in California.</p>
+                <p><strong>A:</strong> Is it in northern California?</p>
+                <p><strong>B:</strong> No. It's in southern California.</p>
+                <p><strong>A:</strong> Is Pasadena a big city?</p>
+                <p><strong>B:</strong> It's pretty big.</p>
+                <p><strong>A:</strong> How big is "pretty big"?</p>
+                <p><strong>B:</strong> It has about 140,000 people.</p>
+                <p><strong>A:</strong> How big is Los Angeles?</p>
+                <p><strong>B:</strong> It has about 3 million people.</p>
+            </div>
+
+            <a href="conversations.html" class="btn btn-outline btn-full">Retour au menu</a>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">Accueil</a>
+            <a href="conversations.html" class="nav-item active">Conversations</a>
+            <a href="lessons.html" class="nav-item">Lecture</a>
+            <a href="#" class="nav-item">Profil</a>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

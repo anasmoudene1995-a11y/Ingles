@@ -1,0 +1,46 @@
+# Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Cache
+.cache/
+.temp/
+__pycache__/
+
+# Prototype web (ne pas committer les captures d'écran si trop lourdes)
+prototype_web/screenshots/
+
+# Système Windows (éviter de committer les fichiers utilisateur)
+NTUSER.DAT*
+ntuser.dat.LOG*
+ntuser.ini
+AppData/
+LocalAppData/
+OneDrive/
+Documents/
+Downloads/
+Desktop/
+Pictures/
+Music/
+Videos/
+Contacts/
+Favorites/
+Saved Games/
+Searches/
+Links/
+.battery-report.html
+
+# Divers
+*.xml~
+*.tmp

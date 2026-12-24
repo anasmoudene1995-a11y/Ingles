@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">ESL Fast</string>
+
+    <!-- Navigation / écran d'accueil -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_conversations">Conversations</string>
+    <string name="nav_lessons">Lecture</string>
+    <string name="nav_profile">Mon compte</string>
+
+    <string name="home_title">Bienvenue sur ESL Fast</string>
+    <string name="home_subtitle">Apprenez l\'anglais avec 2 500+ conversations et leçons graduées</string>
+    <string name="btn_conversations">Conversations faciles</string>
+    <string name="btn_lessons">Niveaux 1 à 6</string>
+    <string name="btn_essays">Essais et lecture</string>
+    <string name="btn_profile">Mon compte et points</string>
+
+    <!-- Conversations -->
+    <string name="conversations_title">Conversations faciles</string>
+    <string name="conversation_subtitle">Choisissez un thème et écoutez les dialogues</string>
+    <string name="dialog_title">Dialogue</string>
+    <string name="btn_next">Suivant</string>
+    <string name="btn_menu">Menu</string>
+    <string name="speaker_a">A :</string>
+    <string name="speaker_b">B :</string>
+
+    <!-- Leçons -->
+    <string name="lessons_title">Niveaux de lecture</string>
+    <string name="lesson_subtitle">Lisez des courts textes gradués du niveau 1 au niveau 6</string>
+    <string name="level_prefix">Niveau %d</string>
+
+    <!-- Essais -->
+    <string name="essays_title">Essais et lecture</string>
+    <string name="essays_subtitle">Lisez des essais sur la vie et la culture américaines</string>
+
+    <!-- Profil -->
+    <string name="profile_title">Mon compte</string>
+    <string name="profile_points">Points : %d</string>
+    <string name="profile_streak">Série actuelle : %d jour(s)</string>
+    <string name="profile_login">Connexion</string>
+    <string name="profile_logout">Déconnexion</string>
+
+    <!-- Divers -->
+    <string name="loading">Chargement…</string>
+    <string name="error_network">Erreur de réseau</string>
+    <string name="audio_loading">Chargement de l\'audio…</string>
+</resources>
