@@ -1,5 +1,22 @@
 import { ArrowLeft, CheckCircle2, RefreshCw } from 'lucide';
 import { createIconEl } from '../utils/icons.js';
+import { exercisesData } from '../data/exercisesData.js';
+
+const MODE_LABELS = {
+  scramble: 'Phrases mélangées',
+  dictation: 'Dictée audio',
+  fill_blank: 'Textes à trous',
+  transform: 'Transformations',
+  error_hunt: 'Chasse à l\'erreur'
+};
+
+const MODE_ICONS = {
+  scramble: '🔀',
+  dictation: '🎧',
+  fill_blank: '📝',
+  transform: '🔄',
+  error_hunt: '🔍'
+};
 
 const EXERCISES = [
   {
@@ -36,12 +53,42 @@ const EXERCISES = [
     options: ["rains", "is raining", "will rain", "rained"],
     correct: 2,
     explanation: "Prédiction météo → will + verbe base."
+  },
+  {
+    id: 'ex-scramble-1',
+    question: "Remettez dans l'ordre : morning / up / wakes / He / every / day / at / 7",
+    options: ["He wakes up every day at 7.", "He at 7 every day wakes up.", "Every day at 7 He wakes up."],
+    correct: 0,
+    explanation: "Ordre correct : Sujet + verbe + complément + heure."
+  },
+  {
+    id: 'ex-dictation-1',
+    category: 'dictation',
+    question: "Écrivez ce que vous entendez : 'The cat is on the mat.'",
+    options: ["The cat is on the mat.", "The cat is in the mat.", "The dog is on the mat."],
+    correct: 0,
+    explanation: "Phrase correcte : The cat is on the mat."
   }
 ];
 
-export function renderExercisePage(onNavigate, profile) {
+export function renderExercisePage(onNavigate, profile, exerciseMode = null) {
   const section = document.createElement('section');
   section.className = 'page page--exercises';
+
+  // Filtrer les exercices par mode si spécifié
+  let filteredExercises = EXERCISES;
+  let modeTitle = 'Exercices';
+  let modeIcon = '📚';
+
+  if (exerciseMode && MODE_LABELS[exerciseMode]) {
+    filteredExercises = EXERCISES.filter(e => e.category === exerciseMode || e.id.includes(exerciseMode));
+    // Si aucun exercice ne correspond exactement, garder tous les exercices mais avec le titre du mode
+    if (filteredExercises.length === 0) {
+      filteredExercises = EXERCISES;
+    }
+    modeTitle = MODE_LABELS[exerciseMode];
+    modeIcon = MODE_ICONS[exerciseMode] || '📚';
+  }
 
   let currentIndex = 0;
   let score = 0;
@@ -54,7 +101,7 @@ export function renderExercisePage(onNavigate, profile) {
     container.className = 'exercise-page';
     section.appendChild(container);
 
-    const ex = EXERCISES[currentIndex];
+    const ex = filteredExercises[currentIndex];
 
     // En-tête
     const header = document.createElement('div');
@@ -82,12 +129,12 @@ export function renderExercisePage(onNavigate, profile) {
     progress.style.fontSize = '13px';
     progress.style.color = '#94A3B8';
     progress.style.fontWeight = '500';
-    progress.textContent = 'Exercice ' + (currentIndex + 1) + ' / ' + EXERCISES.length;
+    progress.textContent = 'Exercice ' + (currentIndex + 1) + ' / ' + filteredExercises.length;
     headerTop.appendChild(progress);
     header.appendChild(headerTop);
 
     const h1 = document.createElement('h1');
-    h1.textContent = 'Exercices — 12 Temps';
+    h1.textContent = modeIcon + ' ' + modeTitle;
     header.appendChild(h1);
 
     const p = document.createElement('p');
@@ -103,7 +150,7 @@ export function renderExercisePage(onNavigate, profile) {
     progDiv.style.marginBottom = '24px';
     progDiv.style.fontSize = '13px';
     progDiv.style.color = '#64748B';
-    progDiv.textContent = 'Progression : ' + (currentIndex + 1) + ' / ' + EXERCISES.length + ' · Score : ' + score + ' / ' + EXERCISES.length;
+    progDiv.textContent = 'Progression : ' + (currentIndex + 1) + ' / ' + filteredExercises.length + ' · Score : ' + score + ' / ' + filteredExercises.length;
     container.appendChild(progDiv);
 
     // Carte exercice
@@ -200,11 +247,11 @@ export function renderExercisePage(onNavigate, profile) {
           nextBtn.style.justifyContent = 'center';
           nextBtn.style.width = '100%';
           nextBtn.appendChild(createIconEl(RefreshCw, { size: 16 }));
-          nextBtn.appendChild(document.createTextNode(currentIndex < EXERCISES.length - 1 ? ' Suivant' : ' Terminer'));
+          nextBtn.appendChild(document.createTextNode(currentIndex < filteredExercises.length - 1 ? ' Suivant' : ' Terminer'));
           btnGroup.appendChild(nextBtn);
 
           nextBtn.addEventListener('click', function() {
-            if (currentIndex < EXERCISES.length - 1) {
+            if (currentIndex < filteredExercises.length - 1) {
               currentIndex++;
               answered = false;
               renderExercise();
@@ -223,11 +270,11 @@ export function renderExercisePage(onNavigate, profile) {
         nextBtn.style.justifyContent = 'center';
         nextBtn.style.width = '100%';
         nextBtn.appendChild(createIconEl(RefreshCw, { size: 16 }));
-        nextBtn.appendChild(document.createTextNode(currentIndex < EXERCISES.length - 1 ? ' Suivant' : ' Terminer'));
+        nextBtn.appendChild(document.createTextNode(currentIndex < filteredExercises.length - 1 ? ' Suivant' : ' Terminer'));
         btnGroup.appendChild(nextBtn);
 
         nextBtn.addEventListener('click', function() {
-          if (currentIndex < EXERCISES.length - 1) {
+          if (currentIndex < filteredExercises.length - 1) {
             currentIndex++;
             answered = false;
             renderExercise();
@@ -240,9 +287,8 @@ export function renderExercisePage(onNavigate, profile) {
 
     updateButtons();
 
-    // Écouter les changements de radio pour activer le bouton (optionnel)
     optionsContainer.addEventListener('change', function() {
-      // Le bouton Vérifier est toujours présent, pas besoin de l'activer/désactiver
+      // Le bouton Vérifier est toujours présent
     });
   }
 
@@ -273,7 +319,7 @@ export function renderExercisePage(onNavigate, profile) {
     header.appendChild(h1);
 
     const p = document.createElement('p');
-    p.textContent = 'Tu as obtenu ' + score + ' / ' + EXERCISES.length + '.';
+    p.textContent = 'Tu as obtenu ' + score + ' / ' + filteredExercises.length + '.';
     header.appendChild(p);
 
     const card = document.createElement('div');
@@ -284,7 +330,7 @@ export function renderExercisePage(onNavigate, profile) {
     const emoji = document.createElement('div');
     emoji.style.fontSize = '48px';
     emoji.style.marginBottom = '16px';
-    emoji.textContent = (score / EXERCISES.length >= 0.7) ? '🎉' : '💪';
+    emoji.textContent = (score / filteredExercises.length >= 0.7) ? '🎉' : '💪';
     card.appendChild(emoji);
 
     const h2 = document.createElement('h2');
@@ -295,7 +341,7 @@ export function renderExercisePage(onNavigate, profile) {
 
     const p2 = document.createElement('p');
     p2.style.color = '#64748B';
-    p2.textContent = 'Tu as maîtrisé ' + score + ' temps sur ' + EXERCISES.length + '.';
+    p2.textContent = 'Tu as maîtrisé ' + score + ' temps sur ' + filteredExercises.length + '.';
     card.appendChild(p2);
 
     const btnGroup = document.createElement('div');

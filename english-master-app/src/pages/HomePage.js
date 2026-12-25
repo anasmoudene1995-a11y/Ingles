@@ -11,6 +11,7 @@ import {
   LogOut
 } from 'lucide';
 import catalog from '../data/catalog.json';
+import { coursesContent, getModuleContent, getExtraContent, getFallbackContent } from '../data/coursesContent.js';
 import { createIcon } from '../utils/icons.js';
 
 const ICON_MAP = {
@@ -30,6 +31,53 @@ const CATEGORY_THEMES = {
   grammar: 'violet'
 };
 
+/**
+ * Détermine la destination de navigation pour un module cliqué.
+ * Gère les cas spéciaux : grammaire → 12 Temps / Exercices, scrambled → Exercices, dictation → Exercices.
+ */
+function resolveModuleDestination(item, activeLevel, activeCategory, activeView) {
+  // Grammaire facile (beginners) → ouvre la vue des 12 Temps
+  if (item.id === 'easy-grammar-exercises') {
+    return { type: 'tense', tenseId: 'present-simple', groupId: 'present' };
+  }
+
+  // Grammaire avancée (intermediate) → ouvre la vue des 12 Temps
+  if (item.id === 'advanced-grammar') {
+    return { type: 'tense', tenseId: 'present-simple', groupId: 'present' };
+  }
+
+  // Scrambled sentences → ouvre Exercices avec mode "Phrases mélangées"
+  if (item.id === 'scrambled-sentences') {
+    return { type: 'exercise', exerciseMode: 'scramble' };
+  }
+
+  // Dictation (débutant ou intermédiaire) → ouvre Exercices avec mode "Dictée audio"
+  if (item.id === 'beginners-dictation' || item.id === 'online-dictation') {
+    return { type: 'exercise', exerciseMode: 'dictation' };
+  }
+
+  // Cas général : module avec contenu dans coursesContent
+  const isExtras = activeView === 'extras';
+  const levelId = isExtras ? 'extras' : activeLevel;
+  const categoryId = isExtras ? 'extras' : (activeCategory || 'extras');
+
+  // Vérifier si le contenu existe dans coursesContent
+  let content = null;
+  if (isExtras) {
+    content = getExtraContent(item.id);
+  } else {
+    content = getModuleContent(levelId, categoryId, item.id);
+  }
+
+  // Fallback intelligent : si le contenu exact manque, générer un contenu par défaut
+  if (!content) {
+    const fallback = getFallbackContent(item.id, levelId, categoryId);
+    return { type: 'module', moduleId: item.id, levelId, categoryId, fallback: true, fallbackContent: fallback };
+  }
+
+  return { type: 'module', moduleId: item.id, levelId, categoryId };
+}
+
 export function renderHomePage(onNavigate, profile = {}, onLogout = null, animateEntrance = false) {
   const section = document.createElement('section');
   section.className = 'page page--home';
@@ -37,73 +85,15 @@ export function renderHomePage(onNavigate, profile = {}, onLogout = null, animat
   let activeLevel = profile.userLevel === 'intermediate' ? 'intermediate' : 'beginners';
   let activeView = 'courses'; // 'courses' | 'extras'
   let activeCategory = null;
-  let selectedModule = null;
 
   function syncStatusBar(isHero) {
     window.dispatchEvent(new CustomEvent('inges-header-mode', { detail: { isHero } }));
   }
 
   function handleModuleClick(item, categoryTitle) {
-    if (item.actionTab === 'exercises') {
-      onNavigate({ type: 'exercise' });
-      return;
-    }
-    // Déterminer le levelId et categoryId depuis le contexte
-    const isExtras = activeView === 'extras';
-    onNavigate({
-      type: 'module',
-      moduleId: item.id,
-      levelId: isExtras ? 'extras' : activeLevel,
-      categoryId: isExtras ? 'extras' : (activeCategory || 'extras')
-    });
-  }
-
-  function renderModuleDetailView() {
-    syncStatusBar(false);
-    section.innerHTML = '';
-
-    const detail = document.createElement('div');
-    detail.className = 'module-detail';
-
-    const backBtn = document.createElement('button');
-    backBtn.type = 'button';
-    backBtn.className = 'back-btn';
-    backBtn.appendChild(createIcon(ArrowLeft, { size: 18 }));
-    backBtn.appendChild(document.createTextNode('Retour'));
-    backBtn.addEventListener('click', () => {
-      selectedModule = null;
-      render();
-    });
-
-    const card = document.createElement('div');
-    card.className = 'detail-card';
-
-    const iconWrap = document.createElement('div');
-    iconWrap.className = 'detail-card__icon';
-    iconWrap.appendChild(createIcon(Layers, { size: 26 }));
-
-    const meta = document.createElement('span');
-    meta.className = 'detail-card__meta';
-    meta.textContent = `${selectedModule.levelLabel} · ${selectedModule.categoryTitle}`;
-
-    const title = document.createElement('h1');
-    title.className = 'detail-card__title';
-    title.textContent = selectedModule.title;
-
-    const desc = document.createElement('p');
-    desc.className = 'detail-card__desc';
-    desc.textContent = selectedModule.desc
-      ? `${selectedModule.desc}. Ce module hors-ligne est prêt à recevoir vos leçons originales locales dans les prochaines étapes.`
-      : 'Ce module hors-ligne est prêt à recevoir vos leçons originales locales dans les prochaines étapes.';
-
-    card.appendChild(iconWrap);
-    card.appendChild(meta);
-    card.appendChild(title);
-    card.appendChild(desc);
-
-    detail.appendChild(backBtn);
-    detail.appendChild(card);
-    section.appendChild(detail);
+    // Toujours déléguer à onNavigate (géré par main.js avec detailState)
+    const destination = resolveModuleDestination(item, activeLevel, activeCategory, activeView);
+    onNavigate(destination);
   }
 
   function renderCategoryView() {
@@ -311,9 +301,7 @@ export function renderHomePage(onNavigate, profile = {}, onLogout = null, animat
   }
 
   function render() {
-    if (selectedModule) {
-      renderModuleDetailView();
-    } else if (activeCategory) {
+    if (activeCategory) {
       renderCategoryView();
     } else {
       renderHomeRootView();

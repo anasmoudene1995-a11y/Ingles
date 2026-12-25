@@ -1,4 +1,4 @@
-import tensesData from '../data/tenses/tenses.json';
+import { tensesData } from '../data/tensesData.js';
 import { createLessonCard } from '../components/LessonCard.js';
 
 export function renderTensesPage(onNavigate) {

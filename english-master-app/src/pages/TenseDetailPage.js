@@ -1,15 +1,15 @@
 import { ArrowLeft } from 'lucide';
 import { createIconEl } from '../utils/icons.js';
-import content from '../data/content.json';
+import { tensesData } from '../data/tensesData.js';
 
 export function renderTenseDetailPage(tenseId, groupId, onNavigate) {
   const section = document.createElement('section');
   section.className = 'page page--tense-detail';
 
   try {
-    const groupData = content.tenses.groups.find((g) => g.id === groupId);
+    const groupData = tensesData.groups.find((g) => g.id === groupId);
     if (!groupData) throw new Error('Groupe de temps non trouvé: ' + groupId);
-    const tense = groupData.tenses.find((t) => t.id === tenseId);
+    const tense = tensesData.tenses.find((t) => t.id === tenseId && t.group === groupId);
     if (!tense) throw new Error('Temps non trouvé: ' + tenseId);
 
     const toneColor = groupData.color;

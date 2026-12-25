@@ -71,7 +71,8 @@ function renderApp() {
             detailState.levelId,
             detailState.categoryId,
             navigateTo,
-            profile
+            profile,
+            detailState.fallbackContent || null
           )
         );
       } else if (detailState.type === 'tense') {
@@ -79,7 +80,7 @@ function renderApp() {
           renderTenseDetailPage(detailState.tenseId, detailState.groupId, navigateTo)
         );
       } else if (detailState.type === 'exercise') {
-        main.appendChild(renderExercisePage(navigateTo, profile));
+        main.appendChild(renderExercisePage(navigateTo, profile, detailState.exerciseMode || null));
       }
     } catch (err) {
       console.error('Erreur route détail:', err);

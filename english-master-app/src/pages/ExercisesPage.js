@@ -1,6 +1,14 @@
 import { Wrench } from 'lucide';
-import exercisesData from '../data/exercises/exercises.json';
+import { exercisesData } from '../data/exercisesData.js';
 import { createIcon } from '../utils/icons.js';
+
+const MODE_LABELS = {
+  fill_blank: 'Textes à trous',
+  transform: 'Transformations',
+  scramble: 'Phrases mélangées',
+  error_hunt: 'Chasse à l\'erreur',
+  dictation: 'Audio & Dictée'
+};
 
 export function renderExercisesPage(onNavigate, profile) {
   const section = document.createElement('section');
@@ -11,7 +19,7 @@ export function renderExercisesPage(onNavigate, profile) {
       (cat) => `
       <div class="category-chip" id="chip-${cat.id}">
         <span>${cat.label}</span>
-        <small>Bientôt disponible</small>
+        <small>${cat.id === 'scramble' ? 'Disponible' : 'Bientôt disponible'}</small>
       </div>
     `
     )
@@ -24,28 +32,31 @@ export function renderExercisesPage(onNavigate, profile) {
     </header>
     <div class="empty-state">
       <div class="empty-state__icon" id="ex-icon-slot"></div>
-      <h2>Banque d'exercices en préparation</h2>
-      <p>Les modules suivants seront activés dans les prochaines étapes :</p>
+      <h2>Banque d'exercices</h2>
+      <p>Sélectionnez un type d'exercice pour commencer :</p>
       <div class="category-list">${categoriesHtml}</div>
     </div>
   `;
 
   section.querySelector('#ex-icon-slot').appendChild(createIcon(Wrench, { size: 28 }));
 
-  // Activer le premier chip comme exercice disponible
-  const firstChipId = exercisesData.categories[0]?.id;
-  if (firstChipId) {
-    const firstChip = section.querySelector(`#chip-${firstChipId}`);
-    if (firstChip) {
-      firstChip.style.background = 'rgba(4, 135, 210, 0.05)';
-      firstChip.style.borderColor = 'rgba(4, 135, 210, 0.3)';
-      firstChip.querySelector('small').textContent = 'Disponible';
-      firstChip.querySelector('small').style.color = '#0487D2';
-      firstChip.addEventListener('click', () => {
-        onNavigate({ type: 'exercise' });
+  // Activer tous les chips avec leur mode d'exercice
+  exercisesData.categories.forEach((cat) => {
+    const chip = section.querySelector(`#chip-${cat.id}`);
+    if (chip) {
+      const isAvailable = cat.id === 'scramble' || cat.id === 'dictation';
+      chip.style.background = isAvailable ? 'rgba(4, 135, 210, 0.05)' : '#FBFCFE';
+      chip.style.borderColor = isAvailable ? 'rgba(4, 135, 210, 0.3)' : 'var(--border)';
+      chip.querySelector('small').textContent = isAvailable ? 'Disponible' : 'Bientôt disponible';
+      chip.querySelector('small').style.color = isAvailable ? '#0487D2' : '#94A3B8';
+      chip.style.cursor = isAvailable ? 'pointer' : 'default';
+      chip.addEventListener('click', () => {
+        if (isAvailable) {
+          onNavigate({ type: 'exercise', exerciseMode: cat.id });
+        }
       });
     }
-  }
+  });
 
   return section;
 }

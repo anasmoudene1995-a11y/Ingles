@@ -1,6 +1,6 @@
 import { ArrowLeft, Mic, BookOpen, PenLine, Sparkles, Music, Plane } from 'lucide';
 import { createIconEl } from '../utils/icons.js';
-import content from '../data/content.json';
+import { coursesContent, getModuleContent, getExtraContent, getFallbackContent } from '../data/coursesContent.js';
 
 const ICON_MAP = {
   mic: Mic,
@@ -16,7 +16,7 @@ function getIconEl(iconName, size = 26) {
   return createIconEl(Icon, { size });
 }
 
-export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate, profile) {
+export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate, profile, fallbackContent = null) {
   const section = document.createElement('section');
   section.className = 'page page--module-detail';
 
@@ -24,34 +24,53 @@ export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate
     let lesson;
     let categoryTitle;
     let levelLabel;
+    let isFallback = false;
 
     if (levelId === 'extras') {
-      const extra = content.extras.items.find((i) => i.id === moduleId);
-      if (!extra) throw new Error('Extra non trouvé');
-      lesson = {
-        ...extra,
-        content: {
-          text: extra.desc,
-          vocabulary: [],
-          translation: ''
-        },
-        source: extra.source,
-        type: extra.type
-      };
-      categoryTitle = content.extras.label;
-      levelLabel = content.extras.label;
+      const extra = getExtraContent(moduleId);
+      if (extra) {
+        lesson = {
+          ...extra,
+          content: {
+            text: extra.desc,
+            vocabulary: [],
+            translation: ''
+          },
+          source: extra.source,
+          type: extra.type
+        };
+        categoryTitle = coursesContent.extras.label;
+        levelLabel = coursesContent.extras.label;
+      } else {
+        // Fallback pour extra manquant
+        lesson = getFallbackContent(moduleId, 'extras', 'extras');
+        categoryTitle = 'Extras';
+        levelLabel = 'Extras';
+        isFallback = true;
+      }
     } else {
-      const levelData = content.levels[levelId];
-      if (!levelData) throw new Error('Niveau non trouvé: ' + levelId);
-      const categoryData = levelData.categories[categoryId];
-      if (!categoryData) throw new Error('Catégorie non trouvée: ' + categoryId);
-      lesson = categoryData.lessons.find((l) => l.id === moduleId);
-      if (!lesson) throw new Error('Leçon non trouvée: ' + moduleId);
-      categoryTitle = categoryData.title;
-      levelLabel = levelData.label;
+      const content = getModuleContent(levelId, categoryId, moduleId);
+      if (content) {
+        lesson = content;
+        const levelData = coursesContent.levels[levelId];
+        const categoryData = levelData.categories[categoryId];
+        categoryTitle = categoryData ? categoryData.title : categoryId;
+        levelLabel = levelData ? levelData.label : levelId;
+      } else if (fallbackContent) {
+        lesson = fallbackContent;
+        categoryTitle = categoryId;
+        levelLabel = levelId;
+        isFallback = true;
+      } else {
+        // Fallback intelligent : générer un contenu par défaut
+        lesson = getFallbackContent(moduleId, levelId, categoryId);
+        categoryTitle = categoryId;
+        levelLabel = levelId;
+        isFallback = true;
+      }
     }
 
-    buildUI(section, lesson, levelLabel, categoryTitle, onNavigate);
+    buildUI(section, lesson, levelLabel, categoryTitle, onNavigate, isFallback);
 
   } catch (err) {
     console.error('Erreur ModuleDetailPage:', err);
@@ -91,7 +110,7 @@ export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate
   return section;
 }
 
-function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate) {
+function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate, isFallback = false) {
   section.innerHTML = '';
 
   const container = document.createElement('div');
@@ -137,6 +156,23 @@ function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate) {
   desc.className = 'detail-card__desc';
   desc.textContent = lesson.desc;
   card.appendChild(desc);
+
+  // Badge fallback si contenu à venir
+  if (isFallback) {
+    const fallbackBadge = document.createElement('span');
+    fallbackBadge.className = 'fallback-badge';
+    fallbackBadge.textContent = 'Contenu à venir';
+    fallbackBadge.style.background = 'rgba(235, 144, 8, 0.1)';
+    fallbackBadge.style.color = '#EB9008';
+    fallbackBadge.style.border = '1px solid rgba(235, 144, 8, 0.2)';
+    fallbackBadge.style.borderRadius = '10px';
+    fallbackBadge.style.padding = '4px 10px';
+    fallbackBadge.style.fontSize = '11px';
+    fallbackBadge.style.fontWeight = '700';
+    fallbackBadge.style.marginTop = '10px';
+    fallbackBadge.style.display = 'inline-block';
+    card.appendChild(fallbackBadge);
+  }
 
   // Audio
   if (lesson.audio) {
@@ -198,7 +234,7 @@ function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate) {
   sourceP.style.fontSize = '12px';
   sourceP.style.color = '#94A3B8';
   sourceP.style.margin = '0';
-  sourceP.innerHTML = 'Source : <a href="' + lesson.source + '" target="_blank" rel="noopener" style="color: #0487D2; text-decoration: underline;">rong-chang.com</a>';
+  sourceP.innerHTML = 'Source : <a href="' + (lesson.source || 'https://www.rong-chang.com/') + '" target="_blank" rel="noopener" style="color: #0487D2; text-decoration: underline;">rong-chang.com</a>';
   sourceDiv.appendChild(sourceP);
   container.appendChild(sourceDiv);
 }
@@ -257,7 +293,7 @@ function buildContentHtml(lesson) {
   }
 
   if (!html) {
-    html += '<div class="lesson-content-card"><h3>Contenu de la leçon</h3><p>Le contenu détaillé de cette leçon sera disponible prochainement.</p><p><small>Source : ' + escapeHtml(lesson.source) + '</small></p></div>';
+    html += '<div class="lesson-content-card"><h3>Contenu de la leçon</h3><p>Le contenu détaillé de cette leçon sera disponible prochainement.</p><p><small>Source : ' + escapeHtml(lesson.source || 'rong-chang.com') + '</small></p></div>';
   }
 
   return html;
