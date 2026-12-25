@@ -30,7 +30,7 @@ const CATEGORY_THEMES = {
   grammar: 'violet'
 };
 
-export function renderHomePage(onNavigate, profile = {}, onLogout = null) {
+export function renderHomePage(onNavigate, profile = {}, onLogout = null, animateEntrance = false) {
   const section = document.createElement('section');
   section.className = 'page page--home';
 
@@ -275,7 +275,8 @@ export function renderHomePage(onNavigate, profile = {}, onLogout = null) {
     }
 
     const stack = document.createElement('div');
-    stack.className = 'category-cards-stack';
+    stack.className = `category-cards-stack${animateEntrance ? ' home-stagger' : ''}`;
+    animateEntrance = false;
 
     catalog[activeLevel].cards.forEach((cat) => {
       const card = document.createElement('button');

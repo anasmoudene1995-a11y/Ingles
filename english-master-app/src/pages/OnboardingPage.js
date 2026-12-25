@@ -15,7 +15,7 @@ export function renderOnboardingPage(onComplete) {
   section.className = 'page page--onboarding';
 
   const existing = loadProfile();
-  let step = 1;
+  let step = 1; // 1 | 2 | 3 (reveal)
   let userName = existing.userName || '';
   let userAge = existing.userAge ? String(existing.userAge) : '';
   let userAvatarColor = existing.userAvatarColor || '#0487D2';
@@ -34,7 +34,8 @@ export function renderOnboardingPage(onComplete) {
       userLevel,
       onboardingDone: true
     });
-    onComplete();
+    step = 3;
+    render();
   }
 
   function updateAvatarPreview(avatarEl) {
@@ -334,11 +335,94 @@ export function renderOnboardingPage(onComplete) {
     section.appendChild(body);
   }
 
+  function renderRevealStep() {
+    window.dispatchEvent(new CustomEvent('inges-header-mode', { detail: { isHero: true } }));
+    section.innerHTML = '';
+
+    const reveal = document.createElement('div');
+    reveal.className = 'ob-reveal';
+    reveal.setAttribute('role', 'status');
+    reveal.setAttribute('aria-live', 'polite');
+
+    const center = document.createElement('div');
+    center.className = 'ob-reveal__center';
+
+    const avatarStage = document.createElement('div');
+    avatarStage.className = 'ob-reveal__stage';
+
+    const halo = document.createElement('span');
+    halo.className = 'ob-reveal__halo';
+    halo.setAttribute('aria-hidden', 'true');
+    avatarStage.appendChild(halo);
+
+    const particleColors = ['#FFDF37', '#FFFFFF', '#EB9008', '#FFDF37', '#FFFFFF', '#EB9008'];
+    particleColors.forEach((col, i) => {
+      const p = document.createElement('span');
+      p.className = `ob-reveal__particle ob-reveal__particle--${i + 1}`;
+      p.style.backgroundColor = col;
+      p.setAttribute('aria-hidden', 'true');
+      avatarStage.appendChild(p);
+    });
+
+    const avatar = document.createElement('div');
+    avatar.className = 'ob-reveal__avatar';
+    const isLightBg = userAvatarColor.toUpperCase() === '#FFDF37';
+    avatar.style.backgroundColor = userAvatarColor;
+    avatar.style.color = isLightBg ? '#1E293B' : '#FFFFFF';
+    avatar.textContent = userName.trim()[0].toUpperCase();
+    avatarStage.appendChild(avatar);
+
+    const textBlock = document.createElement('div');
+    textBlock.className = 'ob-reveal__text';
+
+    const welcome = document.createElement('h1');
+    welcome.className = 'ob-reveal__title';
+    welcome.textContent = `Bienvenue, ${userName.trim()} !`;
+
+    const levelLabel = userLevel === 'intermediate' ? 'Intermediate' : 'Beginners';
+    const badge = document.createElement('span');
+    badge.className = 'ob-reveal__badge';
+    badge.textContent = userAge ? `${levelLabel} · ${Number(userAge)} ans` : levelLabel;
+
+    textBlock.appendChild(welcome);
+    textBlock.appendChild(badge);
+
+    center.appendChild(avatarStage);
+    center.appendChild(textBlock);
+    reveal.appendChild(center);
+    section.appendChild(reveal);
+
+    let done = false;
+    let autoTimer = null;
+    let exitTimer = null;
+
+    function triggerExit() {
+      if (done) return;
+      done = true;
+      clearTimeout(autoTimer);
+      reveal.classList.add('is-exiting');
+      exitTimer = setTimeout(() => {
+        onComplete(true);
+      }, 300);
+    }
+
+    reveal.addEventListener('click', triggerExit);
+    autoTimer = setTimeout(triggerExit, 1500);
+
+    // Cleanup safety if element is unmounted externally
+    section.cleanupReveal = () => {
+      clearTimeout(autoTimer);
+      clearTimeout(exitTimer);
+    };
+  }
+
   function render() {
     if (step === 1) {
       renderStep1();
-    } else {
+    } else if (step === 2) {
       renderStep2();
+    } else {
+      renderRevealStep();
     }
   }
 

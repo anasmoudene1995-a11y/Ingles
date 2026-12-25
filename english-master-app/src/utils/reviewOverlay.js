@@ -78,8 +78,8 @@ export function initReviewOverlay(getActiveTab) {
       }
       .rv-android-status {
         height: 30px;
-        background: #F6F7FB;
-        color: #0F172A;
+        background: #DFF0FC;
+        color: #1E293B;
         font-size: 11px;
         font-weight: 600;
         padding: 0 18px;
@@ -107,7 +107,7 @@ export function initReviewOverlay(getActiveTab) {
         display: flex;
         flex-direction: column;
         position: relative;
-        background: #F5F7FB;
+        background: linear-gradient(180deg, #DFF0FC 0%, #ECF5FC 62%, #FDF7DF 100%);
       }
       .rv-phone-screen #app {
         height: 100%;

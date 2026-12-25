@@ -9,6 +9,7 @@ import { loadProfile, resetProfile } from './utils/storage.js';
 
 const appRoot = document.getElementById('app');
 let activeTab = 'home';
+let pendingEntrance = false;
 
 function renderApp() {
   appRoot.innerHTML = '';
@@ -19,8 +20,9 @@ function renderApp() {
     const main = document.createElement('main');
     main.className = 'app-main app-main--fullscreen';
     main.appendChild(
-      renderOnboardingPage(() => {
+      renderOnboardingPage((animateEntrance = false) => {
         activeTab = 'home';
+        pendingEntrance = Boolean(animateEntrance);
         renderApp();
       })
     );
@@ -28,15 +30,23 @@ function renderApp() {
     return;
   }
 
+  const animateNow = pendingEntrance;
+  pendingEntrance = false;
+
   const main = document.createElement('main');
   main.className = 'app-main';
 
   if (activeTab === 'home') {
     main.appendChild(
-      renderHomePage(navigateTo, profile, () => {
-        resetProfile();
-        renderApp();
-      })
+      renderHomePage(
+        navigateTo,
+        profile,
+        () => {
+          resetProfile();
+          renderApp();
+        },
+        animateNow
+      )
     );
   } else if (activeTab === 'tenses') {
     main.appendChild(renderTensesPage());
@@ -52,7 +62,7 @@ function renderApp() {
   }
 
   appRoot.appendChild(main);
-  appRoot.appendChild(renderBottomNav(activeTab, navigateTo));
+  appRoot.appendChild(renderBottomNav(activeTab, navigateTo, animateNow));
 }
 
 function navigateTo(tabId) {

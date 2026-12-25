@@ -4,7 +4,8 @@
   --sun-yellow: #FFDF37;
   --marigold: #EB9008;
   --leaf-green: #6F8930;
-  --bg-page: #F7FAFC;
+  --bg-page: #E6F2FA;
+  --bg-gradient: linear-gradient(180deg, #DFF0FC 0%, #ECF5FC 62%, #FDF7DF 100%);
   --ink-dark: #1E293B;
 
   --bg: var(--bg-page);
@@ -34,6 +35,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-gradient);
   background-color: var(--bg);
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
@@ -1465,4 +1467,216 @@ body {
 .bottom-nav__item.is-active .bottom-nav__dot {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Celebratory Profile Reveal Animation (Pure CSS) */
+.ob-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: linear-gradient(135deg, #0487D2 0%, #62B3E3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: pointer;
+  animation: ob-reveal-bg-in 220ms ease-out forwards;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.ob-reveal.is-exiting {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.ob-reveal__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.ob-reveal__stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ob-reveal__avatar {
+  position: relative;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  font-size: 2.35rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
+  animation: ob-avatar-bounce 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ob-reveal__halo {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 3px solid #FFDF37;
+  box-shadow: 0 0 22px rgba(255, 223, 55, 0.75);
+  opacity: 0;
+  animation: ob-halo-pulse 900ms ease-out 100ms forwards;
+}
+
+.ob-reveal__particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.ob-reveal__particle--1 { animation: ob-spark-1 780ms ease-out 140ms forwards; }
+.ob-reveal__particle--2 { animation: ob-spark-2 780ms ease-out 160ms forwards; }
+.ob-reveal__particle--3 { animation: ob-spark-3 780ms ease-out 180ms forwards; }
+.ob-reveal__particle--4 { animation: ob-spark-4 780ms ease-out 150ms forwards; }
+.ob-reveal__particle--5 { animation: ob-spark-5 780ms ease-out 170ms forwards; }
+.ob-reveal__particle--6 { animation: ob-spark-6 780ms ease-out 190ms forwards; }
+
+.ob-reveal__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: ob-text-rise 420ms ease-out 180ms forwards;
+}
+
+.ob-reveal__title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+}
+
+.ob-reveal__badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Home Staggered Entrance & Dock Slide-Up */
+.home-stagger .category-hero-card {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: home-card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.home-stagger .category-hero-card:nth-child(1) { animation-delay: 0ms; }
+.home-stagger .category-hero-card:nth-child(2) { animation-delay: 90ms; }
+.home-stagger .category-hero-card:nth-child(3) { animation-delay: 180ms; }
+
+.bottom-nav--enter {
+  animation: dock-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@keyframes ob-reveal-bg-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ob-avatar-bounce {
+  0% { opacity: 0; transform: scale(0.4); }
+  65% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ob-halo-pulse {
+  0% { opacity: 0.9; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes ob-text-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ob-spark-1 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-48px, -52px) scale(1); }
+}
+
+@keyframes ob-spark-2 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(52px, -46px) scale(1); }
+}
+
+@keyframes ob-spark-3 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(62px, 12px) scale(0.9); }
+}
+
+@keyframes ob-spark-4 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-60px, 14px) scale(0.9); }
+}
+
+@keyframes ob-spark-5 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-36px, 56px) scale(0.85); }
+}
+
+@keyframes ob-spark-6 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(40px, 54px) scale(0.85); }
+}
+
+@keyframes home-card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dock-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-reveal,
+  .ob-reveal__avatar,
+  .ob-reveal__halo,
+  .ob-reveal__particle,
+  .ob-reveal__text,
+  .home-stagger .category-hero-card,
+  .bottom-nav--enter {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ob-reveal__halo,
+  .ob-reveal__particle {
+    opacity: 0 !important;
+  }
 }

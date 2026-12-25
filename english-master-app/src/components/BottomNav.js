@@ -7,9 +7,9 @@ const TABS = [
   { id: 'progress', label: 'Progrès', icon: BarChart3 }
 ];
 
-export function renderBottomNav(activeTab, onSelect) {
+export function renderBottomNav(activeTab, onSelect, animateEntrance = false) {
   const nav = document.createElement('nav');
-  nav.className = 'bottom-nav';
+  nav.className = `bottom-nav${animateEntrance ? ' bottom-nav--enter' : ''}`;
   nav.setAttribute('aria-label', 'Navigation principale');
 
   TABS.forEach((tab) => {
