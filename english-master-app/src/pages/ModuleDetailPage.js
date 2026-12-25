@@ -1,6 +1,8 @@
-import { ArrowLeft, Mic, BookOpen, PenLine, Sparkles, Music, Plane } from 'lucide';
+import { ArrowLeft, Mic, BookOpen, PenLine, Sparkles, Music, Plane, Volume2, VolumeX, CheckCircle2 } from 'lucide';
 import { createIconEl } from '../utils/icons.js';
 import { coursesContent, getModuleContent, getExtraContent, getFallbackContent } from '../data/coursesContent.js';
+import { playAudio, stopAudio, pauseAudio, resumeAudio, isPlaying, getCurrentAudioId, setVolume, getVolume, audioExists } from '../data/audioService.js';
+import { markDialogueCompleted, isDialogueCompleted } from '../data/db.js';
 
 const ICON_MAP = {
   mic: Mic,
@@ -42,7 +44,6 @@ export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate
         categoryTitle = coursesContent.extras.label;
         levelLabel = coursesContent.extras.label;
       } else {
-        // Fallback pour extra manquant
         lesson = getFallbackContent(moduleId, 'extras', 'extras');
         categoryTitle = 'Extras';
         levelLabel = 'Extras';
@@ -62,7 +63,6 @@ export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate
         levelLabel = levelId;
         isFallback = true;
       } else {
-        // Fallback intelligent : générer un contenu par défaut
         lesson = getFallbackContent(moduleId, levelId, categoryId);
         categoryTitle = categoryId;
         levelLabel = levelId;
@@ -124,6 +124,7 @@ function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate, isFallb
   backBtn.appendChild(getIconEl('book', 17));
   backBtn.appendChild(document.createTextNode(' Retour'));
   backBtn.addEventListener('click', () => {
+    stopAudio();
     onNavigate('home');
   });
   container.appendChild(backBtn);
@@ -174,8 +175,8 @@ function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate, isFallb
     card.appendChild(fallbackBadge);
   }
 
-  // Audio
-  if (lesson.audio) {
+  // Audio player (uniquement si le fichier audio existe localement)
+  if (lesson.audio && lesson.audioFile) {
     const audioSection = document.createElement('div');
     audioSection.className = 'audio-section';
     audioSection.style.margin = '20px 0';
@@ -193,31 +194,167 @@ function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate, isFallb
     audioLabel.appendChild(labelSpan);
     audioSection.appendChild(audioLabel);
 
-    const audioEl = document.createElement('audio');
-    audioEl.id = 'audio-' + lesson.id;
-    audioEl.controls = true;
-    audioEl.preload = 'none';
-    audioEl.style.width = '100%';
-    audioEl.style.maxWidth = '400px';
-    const source = document.createElement('source');
-    source.src = 'https://www.eslfast.com/easydialogs/audio/' + lesson.id + '.mp3';
-    source.type = 'audio/mpeg';
-    audioEl.appendChild(source);
-    audioEl.innerHTML += 'Votre navigateur ne supporte pas l\'audio.';
-    audioSection.appendChild(audioEl);
+    // Contrôles audio
+    const controls = document.createElement('div');
+    controls.style.display = 'flex';
+    controls.style.alignItems = 'center';
+    controls.style.gap = '8px';
+    controls.style.flexWrap = 'wrap';
 
-    const audioNote = document.createElement('div');
-    audioNote.style.marginTop = '8px';
-    audioNote.style.fontSize = '12px';
-    audioNote.style.color = '#94A3B8';
-    audioNote.textContent = 'Fichier MP3 depuis eslfast.com';
-    audioSection.appendChild(audioNote);
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'audio-btn';
+    playBtn.textContent = '▶ Jouer';
+    playBtn.style.background = '#0487D2';
+    playBtn.style.color = 'white';
+    playBtn.style.border = 'none';
+    playBtn.style.padding = '10px 20px';
+    playBtn.style.borderRadius = '8px';
+    playBtn.style.cursor = 'pointer';
+    playBtn.style.fontWeight = '600';
+
+    const pauseBtn = document.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.className = 'audio-btn';
+    pauseBtn.textContent = '⏸ Pause';
+    pauseBtn.style.background = '#64748B';
+    pauseBtn.style.color = 'white';
+    pauseBtn.style.border = 'none';
+    pauseBtn.style.padding = '10px 20px';
+    pauseBtn.style.borderRadius = '8px';
+    pauseBtn.style.cursor = 'pointer';
+    pauseBtn.style.fontWeight = '600';
+    pauseBtn.style.display = 'none';
+
+    const stopBtn = document.createElement('button');
+    stopBtn.type = 'button';
+    stopBtn.className = 'audio-btn';
+    stopBtn.textContent = '⏹ Stop';
+    stopBtn.style.background = '#EB9008';
+    stopBtn.style.color = 'white';
+    stopBtn.style.border = 'none';
+    stopBtn.style.padding = '10px 20px';
+    stopBtn.style.borderRadius = '8px';
+    stopBtn.style.cursor = 'pointer';
+    stopBtn.style.fontWeight = '600';
+    stopBtn.style.display = 'none';
+
+    const volumeBtn = document.createElement('button');
+    volumeBtn.type = 'button';
+    volumeBtn.className = 'audio-btn';
+    volumeBtn.textContent = '🔊';
+    volumeBtn.style.background = '#F1F5F9';
+    volumeBtn.style.color = '#64748B';
+    volumeBtn.style.border = '1px solid #E2E8F0';
+    volumeBtn.style.padding = '10px 20px';
+    volumeBtn.style.borderRadius = '8px';
+    volumeBtn.style.cursor = 'pointer';
+
+    controls.appendChild(playBtn);
+    controls.appendChild(pauseBtn);
+    controls.appendChild(stopBtn);
+    controls.appendChild(volumeBtn);
+    audioSection.appendChild(controls);
+
+    const audioStatus = document.createElement('div');
+    audioStatus.style.marginTop = '8px';
+    audioStatus.style.fontSize = '12px';
+    audioStatus.style.color = '#94A3B8';
+    audioStatus.textContent = 'Vérification du fichier audio…';
+    audioSection.appendChild(audioStatus);
 
     container.appendChild(audioSection);
 
-    audioEl.addEventListener('error', function() {
-      console.warn('Audio non disponible pour', lesson.id);
-      audioSection.innerHTML = '<div style="background: rgba(235, 144, 8, 0.1); border: 1px solid rgba(235, 144, 8, 0.2); border-radius: 10px; padding: 16px; text-align: center;"><div style="font-size: 14px; color: #EB9008; font-weight: 600;">Audio non disponible</div><div style="font-size: 12px; color: #64748B; margin-top: 6px;">Le fichier MP3 n\'a pas pu être chargé depuis eslfast.com</div></div>';
+    // Vérifier si l'audio existe localement
+    audioExists(lesson.audioFile).then((exists) => {
+      if (exists) {
+        audioStatus.textContent = 'Fichier audio disponible localement';
+        audioStatus.style.color = '#6F8930';
+
+        playBtn.addEventListener('click', async () => {
+          try {
+            await playAudio(lesson.audioFile, lesson.id);
+            playBtn.style.display = 'none';
+            pauseBtn.style.display = 'inline-flex';
+            stopBtn.style.display = 'inline-flex';
+            audioStatus.textContent = 'Lecture en cours…';
+            audioStatus.style.color = '#0487D2';
+          } catch (err) {
+            audioStatus.textContent = 'Erreur de lecture : ' + err.message;
+            audioStatus.style.color = '#D32F2F';
+          }
+        });
+
+        pauseBtn.addEventListener('click', () => {
+          pauseAudio();
+          playBtn.style.display = 'inline-flex';
+          pauseBtn.style.display = 'none';
+          audioStatus.textContent = 'En pause';
+          audioStatus.style.color = '#64748B';
+        });
+
+        stopBtn.addEventListener('click', () => {
+          stopAudio();
+          playBtn.style.display = 'inline-flex';
+          pauseBtn.style.display = 'none';
+          stopBtn.style.display = 'none';
+          audioStatus.textContent = 'Arrêté';
+          audioStatus.style.color = '#64748B';
+        });
+
+        volumeBtn.addEventListener('click', () => {
+          const currentVol = getVolume();
+          const newVol = currentVol > 0 ? 0 : 0.8;
+          setVolume(newVol);
+          volumeBtn.textContent = newVol > 0 ? '🔊' : '🔇';
+          volumeBtn.style.background = newVol > 0 ? '#F1F5F9' : '#E2E8F0';
+        });
+
+        // Marquer comme terminé quand l'audio se termine (géré par audioService.onended)
+        // On ajoute un écouteur pour marquer le dialogue comme terminé
+        const originalOnEnded = null;
+        // Utiliser un événement personnalisé ou simplement marquer manuellement
+        const markCompleteBtn = document.createElement('button');
+        markCompleteBtn.type = 'button';
+        markCompleteBtn.textContent = '✅ Marquer comme terminé';
+        markCompleteBtn.style.background = '#F1F5F9';
+        markCompleteBtn.style.color = '#64748B';
+        markCompleteBtn.style.border = '1px solid #E2E8F0';
+        markCompleteBtn.style.padding = '8px 16px';
+        markCompleteBtn.style.borderRadius = '8px';
+        markCompleteBtn.style.cursor = 'pointer';
+        markCompleteBtn.style.fontSize = '13px';
+        markCompleteBtn.style.marginTop = '10px';
+        markCompleteBtn.addEventListener('click', async () => {
+          try {
+            await markDialogueCompleted(lesson.id, lesson.title);
+            markCompleteBtn.textContent = '✅ Terminée';
+            markCompleteBtn.style.background = '#D1FAE5';
+            markCompleteBtn.style.color = '#065F46';
+            markCompleteBtn.style.borderColor = '#86EFAC';
+            markCompleteBtn.disabled = true;
+          } catch (err) {
+            console.error('Erreur marquage:', err);
+          }
+        });
+        audioSection.appendChild(markCompleteBtn);
+
+        // Vérifier si déjà terminé
+        isDialogueCompleted(lesson.id).then((completed) => {
+          if (completed) {
+            markCompleteBtn.textContent = '✅ Terminée';
+            markCompleteBtn.style.background = '#D1FAE5';
+            markCompleteBtn.style.color = '#065F46';
+            markCompleteBtn.style.borderColor = '#86EFAC';
+            markCompleteBtn.disabled = true;
+          }
+        });
+
+      } else {
+        audioStatus.textContent = 'Fichier audio non trouvé localement';
+        audioStatus.style.color = '#EB9008';
+        audioSection.innerHTML = '<div style="background: rgba(235, 144, 8, 0.1); border: 1px solid rgba(235, 144, 8, 0.2); border-radius: 10px; padding: 16px; text-align: center;"><div style="font-size: 14px; color: #EB9008; font-weight: 600;">Audio non disponible</div><div style="font-size: 12px; color: #64748B; margin-top: 6px;">Ajoutez le fichier MP3 dans src/assets/audio/' + lesson.audioFile + '</div></div>';
+      }
     });
   }
 

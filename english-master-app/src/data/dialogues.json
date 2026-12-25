@@ -1,0 +1,210 @@
+{
+  "version": "1.0.0",
+  "source": "eslfast.com / rong-chang.com (structure seulement)",
+  "generated": "2026-12-25",
+  "note": "Ce fichier contient la structure et les métadonnées des dialogues. Les fichiers audio MP3 doivent être ajoutés manuellement dans src/assets/audio/ pour respecter les droits d'auteur.",
+
+  "categories": [
+    {
+      "id": "dailylife",
+      "title": "Daily Life (Part One)",
+      "level": "beginners",
+      "dialogueCount": 77,
+      "audioFolder": "beginners/dailylife"
+    },
+    {
+      "id": "dailylife2",
+      "title": "Daily Life (Part Two)",
+      "level": "beginners",
+      "dialogueCount": 30,
+      "audioFolder": "beginners/dailylife2"
+    },
+    {
+      "id": "schoollife",
+      "title": "School Life",
+      "level": "beginners",
+      "dialogueCount": 15,
+      "audioFolder": "beginners/schoollife"
+    },
+    {
+      "id": "transportation",
+      "title": "Transportation",
+      "level": "beginners",
+      "dialogueCount": 21,
+      "audioFolder": "beginners/transportation"
+    },
+    {
+      "id": "entertainment",
+      "title": "Entertainment",
+      "level": "beginners",
+      "dialogueCount": 20,
+      "audioFolder": "beginners/entertainment"
+    },
+    {
+      "id": "dating",
+      "title": "Dating",
+      "level": "beginners",
+      "dialogueCount": 13,
+      "audioFolder": "beginners/dating"
+    },
+    {
+      "id": "restaurant",
+      "title": "Eating Out",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/restaurant"
+    },
+    {
+      "id": "sports",
+      "title": "Sports",
+      "level": "beginners",
+      "dialogueCount": 12,
+      "audioFolder": "beginners/sports"
+    },
+    {
+      "id": "safety",
+      "title": "Safety",
+      "level": "beginners",
+      "dialogueCount": 8,
+      "audioFolder": "beginners/safety"
+    },
+    {
+      "id": "travel",
+      "title": "Travel",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/travel"
+    },
+    {
+      "id": "jobs",
+      "title": "Jobs",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/jobs"
+    },
+    {
+      "id": "food",
+      "title": "Food",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/food"
+    },
+    {
+      "id": "shopping",
+      "title": "Shopping",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/shopping"
+    },
+    {
+      "id": "housing",
+      "title": "Housing",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/housing"
+    },
+    {
+      "id": "health",
+      "title": "Health",
+      "level": "beginners",
+      "dialogueCount": 10,
+      "audioFolder": "beginners/health"
+    }
+  ],
+
+  "dialogues": [
+    {
+      "id": "dailylife001",
+      "category": "dailylife",
+      "number": 1,
+      "title": "I Live in Pasadena",
+      "audioFile": "beginners/dailylife/dailylife001.mp3",
+      "speakers": [
+        { "name": "A", "text": "Where do you live?" },
+        { "name": "B", "text": "I live in Pasadena." },
+        { "name": "A", "text": "Where is Pasadena?" },
+        { "name": "B", "text": "It's in California." },
+        { "name": "A", "text": "Is it in northern California?" },
+        { "name": "B", "text": "No. It's in southern California." },
+        { "name": "A", "text": "Is Pasadena a big city?" },
+        { "name": "B", "text": "It's pretty big." },
+        { "name": "A", "text": "How big is \"pretty big\"?" },
+        { "name": "B", "text": "It has about 140,000 people." },
+        { "name": "A", "text": "How big is Los Angeles?" },
+        { "name": "B", "text": "It has about 3 million people." }
+      ],
+      "vocabulary": ["live", "Pasadena", "California", "northern", "southern", "city", "people"],
+      "translation": "Où habites-tu ? / J'habite à Pasadena. / Où est Pasadena ? / Elle est en Californie. / Est-ce dans le nord de la Californie ? / Non, c'est dans le sud de la Californie. / Est-ce une grande ville ? / Elle est assez grande. / À quel point « assez grande » ? / Elle a environ 140 000 habitants. / Et Los Angeles ? / Elle a environ 3 millions d'habitants."
+    },
+    {
+      "id": "dailylife002",
+      "category": "dailylife",
+      "number": 2,
+      "title": "I Have a Honda",
+      "audioFile": "beginners/dailylife/dailylife002.mp3",
+      "speakers": [
+        { "name": "A", "text": "What kind of car do you have?" },
+        { "name": "B", "text": "I have a Honda." }
+      ],
+      "vocabulary": ["car", "Honda", "kind"],
+      "translation": "Quelle sorte de voiture as-tu ? / J'ai une Honda."
+    },
+    {
+      "id": "dailylife003",
+      "category": "dailylife",
+      "number": 3,
+      "title": "Do You Have a Girlfriend?",
+      "audioFile": "beginners/dailylife/dailylife003.mp3",
+      "speakers": [
+        { "name": "A", "text": "Do you have a girlfriend?" },
+        { "name": "B", "text": "No, I don't have a girlfriend." }
+      ],
+      "vocabulary": ["girlfriend", "have"],
+      "translation": "As-tu une petite amie ? / Non, je n'ai pas de petite amie."
+    },
+    {
+      "id": "dailylife004",
+      "category": "dailylife",
+      "number": 4,
+      "title": "Walking the Dog",
+      "audioFile": "beginners/dailylife/dailylife004.mp3",
+      "speakers": [
+        { "name": "A", "text": "Are you walking your dog?" },
+        { "name": "B", "text": "Yes, I am walking my dog." }
+      ],
+      "vocabulary": ["walking", "dog"],
+      "translation": "Promènes-tu ton chien ? / Oui, je promène mon chien."
+    },
+    {
+      "id": "dailylife005",
+      "category": "dailylife",
+      "number": 5,
+      "title": "Borrowing Money",
+      "audioFile": "beginners/dailylife/dailylife005.mp3",
+      "speakers": [
+        { "name": "A", "text": "Can I borrow some money?" },
+        { "name": "B", "text": "How much do you need?" }
+      ],
+      "vocabulary": ["borrow", "money", "much", "need"],
+      "translation": "Puis-je emprunter de l'argent ? / De combien as-tu besoin ?"
+    }
+  ],
+
+  "intermediate_dialogues": [
+    {
+      "id": "speak-english-fast-001",
+      "category": "speaking",
+      "level": "intermediate",
+      "title": "Where Are You From?",
+      "audioFile": "intermediate/speaking/speak001.mp3",
+      "speakers": [
+        { "name": "A", "text": "Where are you from?" },
+        { "name": "B", "text": "I am from New York." },
+        { "name": "A", "text": "Do you like living there?" },
+        { "name": "B", "text": "Yes, it is an exciting city." }
+      ],
+      "vocabulary": ["from", "New York", "like", "living", "exciting", "city"],
+      "translation": "D'où es-tu ? / Je suis de New York. / Est-ce que tu aimes vivre là-bas ? / Oui, c'est une ville passionnante."
+    }
+  ]
+}

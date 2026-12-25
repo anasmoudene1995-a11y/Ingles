@@ -9,11 +9,29 @@ import { renderProgressPage } from './pages/ProgressPage.js';
 import { renderModuleDetailPage } from './pages/ModuleDetailPage.js';
 import { renderOnboardingPage } from './pages/OnboardingPage.js';
 import { loadProfile, resetProfile } from './utils/storage.js';
+import { initDB, loadUserProfile, saveUserProfile } from './data/db.js';
 
 const appRoot = document.getElementById('app');
 let activeTab = 'home';
 let pendingEntrance = false;
 let detailState = null; // { type: 'module' | 'tense' | 'exercise', ...params }
+let dbReady = false;
+
+/**
+ * Initialise la base de données locale et charge le profil utilisateur.
+ */
+async function initApp() {
+  try {
+    await initDB();
+    dbReady = true;
+    console.log('Base de données locale initialisée');
+  } catch (err) {
+    console.error('Erreur initialisation DB:', err);
+    dbReady = false;
+  }
+}
+
+initApp();
 
 function safeRender(fn) {
   try {
