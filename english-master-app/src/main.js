@@ -1,12 +1,10 @@
 import './styles/main.css';
 import { renderBottomNav } from './components/BottomNav.js';
 import { renderHomePage } from './pages/HomePage.js';
-import { renderTensesPage } from './pages/TensesPage.js';
-import { renderTenseDetailPage } from './pages/TenseDetailPage.js';
-import { renderExercisesPage } from './pages/ExercisesPage.js';
 import { renderExercisePage } from './pages/ExercisePage.js';
 import { renderProgressPage } from './pages/ProgressPage.js';
 import { renderModuleDetailPage } from './pages/ModuleDetailPage.js';
+import { renderSpeakKindergartenPage } from './pages/SpeakKindergartenPage.js';
 import { renderOnboardingPage } from './pages/OnboardingPage.js';
 import { loadProfile, resetProfile } from './utils/storage.js';
 import { initDB, loadUserProfile, saveUserProfile } from './data/db.js';
@@ -82,7 +80,9 @@ function renderApp() {
   // Routes de détail (prioritaires)
   if (detailState) {
     try {
-      if (detailState.type === 'module') {
+      if (detailState.type === 'speak-kindergarten') {
+        main.appendChild(renderSpeakKindergartenPage(navigateTo));
+      } else if (detailState.type === 'module') {
         main.appendChild(
           renderModuleDetailPage(
             detailState.moduleId,
@@ -92,10 +92,6 @@ function renderApp() {
             profile,
             detailState.fallbackContent || null
           )
-        );
-      } else if (detailState.type === 'tense') {
-        main.appendChild(
-          renderTenseDetailPage(detailState.tenseId, detailState.groupId, navigateTo)
         );
       } else if (detailState.type === 'exercise') {
         main.appendChild(renderExercisePage(navigateTo, profile, detailState.exerciseMode || null));
@@ -136,10 +132,6 @@ function renderApp() {
           animateNow
         )
       );
-    } else if (activeTab === 'tenses') {
-      main.appendChild(renderTensesPage(navigateTo));
-    } else if (activeTab === 'exercises') {
-      main.appendChild(renderExercisesPage(navigateTo, profile));
     } else if (activeTab === 'progress') {
       main.appendChild(
         renderProgressPage(() => {

@@ -41,8 +41,8 @@ export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate
           source: extra.source,
           type: extra.type
         };
-        categoryTitle = coursesContent.extras.label;
-        levelLabel = coursesContent.extras.label;
+        categoryTitle = coursesContent.extras?.label || 'Extras';
+        levelLabel = coursesContent.extras?.label || 'Extras';
       } else {
         lesson = getFallbackContent(moduleId, 'extras', 'extras');
         categoryTitle = 'Extras';
@@ -53,10 +53,16 @@ export function renderModuleDetailPage(moduleId, levelId, categoryId, onNavigate
       const content = getModuleContent(levelId, categoryId, moduleId);
       if (content) {
         lesson = content;
-        const levelData = coursesContent.levels[levelId];
-        const categoryData = levelData.categories[categoryId];
-        categoryTitle = categoryData ? categoryData.title : categoryId;
-        levelLabel = levelData ? levelData.label : levelId;
+        const levelLabels = { beginners: 'Beginners', intermediate: 'Intermediate' };
+        const categoryLabels = {
+          speaking: 'Speaking & Conversations',
+          reading: 'Reading & Stories',
+          grammar: 'Grammar & Writing'
+        };
+        const levelData = coursesContent.levels?.[levelId];
+        const categoryData = levelData?.categories?.[categoryId];
+        categoryTitle = categoryData ? categoryData.title : (categoryLabels[categoryId] || categoryId);
+        levelLabel = levelData ? levelData.label : (levelLabels[levelId] || levelId);
       } else if (fallbackContent) {
         lesson = fallbackContent;
         categoryTitle = categoryId;
@@ -377,11 +383,15 @@ function buildUI(section, lesson, levelLabel, categoryTitle, onNavigate, isFallb
 }
 
 function buildContentHtml(lesson) {
+  if (!lesson || !lesson.content) {
+    return '<div class="lesson-content-card"><h3>Contenu de la leçon</h3><p>Aucun contenu détaillé disponible pour cette leçon.</p></div>';
+  }
+
   const c = lesson.content;
   let html = '';
 
   // Dialogue
-  if (c.dialogue && c.dialogue.length > 0) {
+  if (c.dialogue && Array.isArray(c.dialogue) && c.dialogue.length > 0) {
     html += '<div class="lesson-content-card">';
     html += '<h3 style="display: flex; align-items: center; gap: 8px;">';
     html += getIconEl('mic', 18).outerHTML;

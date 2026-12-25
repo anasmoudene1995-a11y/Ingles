@@ -35,8 +35,8 @@ export function renderProgressPage(onResetProfile) {
     <div class="stats-grid">
       <div class="stat-card stat-card--indigo">
         <span class="stat-card__icon" id="stat-icon-tenses"></span>
-        <span class="stat-card__value">${progress.completedTenses.length} / 12</span>
-        <span class="stat-card__label">Temps maîtrisés</span>
+        <span class="stat-card__value">${progress.completedLessons || 0}</span>
+        <span class="stat-card__label">Leçons terminées</span>
       </div>
       <div class="stat-card stat-card--emerald">
         <span class="stat-card__icon" id="stat-icon-exercises"></span>

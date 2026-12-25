@@ -19,7 +19,7 @@
       {
         "id": "grammar",
         "title": "Grammar & Sentences",
-        "subtitle": "2 séries · 12 Temps & exercices",
+        "subtitle": "2 séries · Grammaire & phrases",
         "icon": "pen",
         "tone": "indigo"
       }
@@ -52,7 +52,7 @@
         { "id": "easy-reading-2", "badge": "18", "title": "Easy Reading (II)", "desc": "Lectures faciles pour progresser" }
       ],
       "grammar": [
-        { "id": "easy-grammar-exercises", "badge": "19", "title": "Easy Grammar Exercises", "desc": "Relié à l'onglet 12 Temps & Exercices", "actionTab": "exercises" },
+        { "id": "easy-grammar-exercises", "badge": "19", "title": "Easy Grammar Exercises", "desc": "Exercices de grammaire pour débutants", "actionTab": "exercises" },
         { "id": "scrambled-sentences", "badge": "20", "title": "Scrambled-Sentence Exercises", "desc": "Exercices de remise en ordre" }
       ]
     }
@@ -102,7 +102,7 @@
         { "id": "100-american-people", "badge": "08", "title": "The 100 American People", "desc": "Biographies courtes et accessibles" }
       ],
       "grammar": [
-        { "id": "advanced-grammar", "badge": "09", "title": "Advanced Grammar Exercises", "desc": "Exercices avancés sur les 12 Temps", "actionTab": "exercises" },
+        { "id": "advanced-grammar", "badge": "09", "title": "Advanced Grammar Exercises", "desc": "Exercices avancés de grammaire", "actionTab": "exercises" },
         { "id": "sentence-structure", "badge": "11", "title": "Sentence Structure Writing Practice", "desc": "Construction et rédaction de phrases" }
       ]
     }

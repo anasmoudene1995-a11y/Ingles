@@ -36,14 +36,14 @@ const CATEGORY_THEMES = {
  * Gère les cas spéciaux : grammaire → 12 Temps / Exercices, scrambled → Exercices, dictation → Exercices.
  */
 function resolveModuleDestination(item, activeLevel, activeCategory, activeView) {
-  // Grammaire facile (beginners) → ouvre la vue des 12 Temps
-  if (item.id === 'easy-grammar-exercises') {
-    return { type: 'tense', tenseId: 'present-simple', groupId: 'present' };
+  // Module complet Speak Kindergarten English (60 leçons)
+  if (item.id === 'speak-kindergarten') {
+    return { type: 'speak-kindergarten' };
   }
 
-  // Grammaire avancée (intermediate) → ouvre la vue des 12 Temps
-  if (item.id === 'advanced-grammar') {
-    return { type: 'tense', tenseId: 'present-simple', groupId: 'present' };
+  // Grammaire (débutant ou avancé) → ouvre Exercices
+  if (item.id === 'easy-grammar-exercises' || item.id === 'advanced-grammar') {
+    return { type: 'exercise', exerciseMode: null };
   }
 
   // Scrambled sentences → ouvre Exercices avec mode "Phrases mélangées"

@@ -256,7 +256,7 @@ body {
 
 .ob-goal-pills {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin-bottom: 6px;
 }
@@ -1422,7 +1422,7 @@ body {
   border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .bottom-nav__item {

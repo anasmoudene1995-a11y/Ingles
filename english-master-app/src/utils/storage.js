@@ -1,8 +1,10 @@
 const STORAGE_KEY = 'english_master_progress_v1';
 const PROFILE_KEY = 'inges_user_profile_v1';
+const KINDERGARTEN_KEY = 'inges_kindergarten_done_v1';
 
 const DEFAULT_PROGRESS = {
   completedTenses: [],
+  completedLessons: 0,
   exercisesDone: 0,
   streakDays: 1,
   lastVisit: new Date().toISOString().slice(0, 10)
@@ -61,5 +63,32 @@ export function resetProfile() {
     );
   } catch {
     // Ignore storage errors
+  }
+}
+
+export function loadKindergartenDone() {
+  try {
+    const raw = localStorage.getItem(KINDERGARTEN_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function markKindergartenLessonDone(lessonId) {
+  try {
+    const done = loadKindergartenDone();
+    if (!done.includes(lessonId)) {
+      done.push(lessonId);
+      localStorage.setItem(KINDERGARTEN_KEY, JSON.stringify(done));
+      const progress = loadProgress();
+      saveProgress({
+        ...progress,
+        completedLessons: (progress.completedLessons || 0) + 1
+      });
+    }
+    return done;
+  } catch {
+    return [];
   }
 }

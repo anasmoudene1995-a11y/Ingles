@@ -1,9 +1,8 @@
-import { Home, PenLine, BarChart3 } from 'lucide';
+import { Home, BarChart3 } from 'lucide';
 import { createIcon } from '../utils/icons.js';
 
 const TABS = [
   { id: 'home', label: 'Accueil', icon: Home },
-  { id: 'exercises', label: 'Exercices', icon: PenLine },
   { id: 'progress', label: 'Progrès', icon: BarChart3 }
 ];
 
