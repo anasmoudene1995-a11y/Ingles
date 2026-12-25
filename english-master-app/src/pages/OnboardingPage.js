@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Rocket, Sparkles, Sprout, User } from 'lucide';
+import { ArrowLeft, Calendar, Check, Rocket, Sparkles, Sprout, User } from 'lucide';
 import { createIcon } from '../utils/icons.js';
 import { loadProfile, saveProfile } from '../utils/storage.js';
 
@@ -10,8 +10,6 @@ const AVATAR_COLORS = [
   { id: 'sun-yellow', hex: '#FFDF37', label: 'Jaune tournesol' }
 ];
 
-const DAILY_GOALS = [5, 10, 15];
-
 export function renderOnboardingPage(onComplete) {
   const section = document.createElement('section');
   section.className = 'page page--onboarding';
@@ -19,15 +17,20 @@ export function renderOnboardingPage(onComplete) {
   const existing = loadProfile();
   let step = 1;
   let userName = existing.userName || '';
+  let userAge = existing.userAge ? String(existing.userAge) : '';
   let userAvatarColor = existing.userAvatarColor || '#0487D2';
-  let dailyGoal = existing.dailyGoal || 10;
   let userLevel = existing.userLevel || 'beginners';
+
+  function isStep1Valid() {
+    const ageNum = Number(userAge);
+    return Boolean(userName.trim()) && Number.isFinite(ageNum) && ageNum >= 3 && ageNum <= 120;
+  }
 
   function finishOnboarding() {
     saveProfile({
       userName: userName.trim(),
+      userAge: String(Number(userAge)),
       userAvatarColor,
-      dailyGoal,
       userLevel,
       onboardingDone: true
     });
@@ -113,89 +116,104 @@ export function renderOnboardingPage(onComplete) {
     avatarWrap.appendChild(avatarCircle);
     avatarWrap.appendChild(swatchesRow);
 
+    // 2 Inputs Row: Nom & Âge
+    const fieldsGrid = document.createElement('div');
+    fieldsGrid.className = 'ob-fields-row';
+
     // Name Field
-    const fieldGroup = document.createElement('div');
-    fieldGroup.className = 'ob-field';
+    const nameGroup = document.createElement('div');
+    nameGroup.className = 'ob-field ob-field--name';
 
-    const fieldLabel = document.createElement('label');
-    fieldLabel.className = 'ob-label';
-    fieldLabel.setAttribute('for', 'ob-name-input');
-    fieldLabel.textContent = 'Ton prénom';
+    const nameLabel = document.createElement('label');
+    nameLabel.className = 'ob-label';
+    nameLabel.setAttribute('for', 'ob-name-input');
+    nameLabel.textContent = 'Nom';
 
-    const inputWrap = document.createElement('div');
-    inputWrap.className = 'ob-input-wrap';
+    const nameWrap = document.createElement('div');
+    nameWrap.className = 'ob-input-wrap';
 
-    const inputIcon = document.createElement('span');
-    inputIcon.className = 'ob-input-icon';
-    inputIcon.appendChild(createIcon(User, { size: 18 }));
+    const nameIcon = document.createElement('span');
+    nameIcon.className = 'ob-input-icon';
+    nameIcon.appendChild(createIcon(User, { size: 18 }));
 
-    const input = document.createElement('input');
-    input.id = 'ob-name-input';
-    input.type = 'text';
-    input.className = 'ob-input ob-input--with-icon';
-    input.placeholder = 'Ton prénom...';
-    input.value = userName;
-    input.maxLength = 32;
-    input.autocomplete = 'given-name';
+    const nameInput = document.createElement('input');
+    nameInput.id = 'ob-name-input';
+    nameInput.type = 'text';
+    nameInput.className = 'ob-input ob-input--with-icon';
+    nameInput.placeholder = 'Ton nom...';
+    nameInput.value = userName;
+    nameInput.maxLength = 32;
+    nameInput.autocomplete = 'given-name';
 
-    inputWrap.appendChild(inputIcon);
-    inputWrap.appendChild(input);
-    fieldGroup.appendChild(fieldLabel);
-    fieldGroup.appendChild(inputWrap);
+    nameWrap.appendChild(nameIcon);
+    nameWrap.appendChild(nameInput);
+    nameGroup.appendChild(nameLabel);
+    nameGroup.appendChild(nameWrap);
 
-    // Daily Goal Selector
-    const goalGroup = document.createElement('div');
-    goalGroup.className = 'ob-field';
+    // Age Field
+    const ageGroup = document.createElement('div');
+    ageGroup.className = 'ob-field ob-field--age';
 
-    const goalLabel = document.createElement('span');
-    goalLabel.className = 'ob-label';
-    goalLabel.textContent = 'Objectif quotidien';
+    const ageLabel = document.createElement('label');
+    ageLabel.className = 'ob-label';
+    ageLabel.setAttribute('for', 'ob-age-input');
+    ageLabel.textContent = 'Âge';
 
-    const goalPills = document.createElement('div');
-    goalPills.className = 'ob-goal-pills';
+    const ageWrap = document.createElement('div');
+    ageWrap.className = 'ob-input-wrap';
 
-    function renderGoalPills() {
-      goalPills.innerHTML = '';
-      DAILY_GOALS.forEach((mins) => {
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = `ob-goal-pill${dailyGoal === mins ? ' is-selected' : ''}`;
-        pill.textContent = `${mins} min/j`;
-        pill.addEventListener('click', () => {
-          dailyGoal = mins;
-          renderGoalPills();
-        });
-        goalPills.appendChild(pill);
-      });
-    }
-    renderGoalPills();
+    const ageIcon = document.createElement('span');
+    ageIcon.className = 'ob-input-icon';
+    ageIcon.appendChild(createIcon(Calendar, { size: 17 }));
 
-    goalGroup.appendChild(goalLabel);
-    goalGroup.appendChild(goalPills);
+    const ageInput = document.createElement('input');
+    ageInput.id = 'ob-age-input';
+    ageInput.type = 'number';
+    ageInput.inputMode = 'numeric';
+    ageInput.min = '3';
+    ageInput.max = '120';
+    ageInput.className = 'ob-input ob-input--with-icon';
+    ageInput.placeholder = 'Âge';
+    ageInput.value = userAge;
+
+    ageWrap.appendChild(ageIcon);
+    ageWrap.appendChild(ageInput);
+    ageGroup.appendChild(ageLabel);
+    ageGroup.appendChild(ageWrap);
+
+    fieldsGrid.appendChild(nameGroup);
+    fieldsGrid.appendChild(ageGroup);
 
     // Continue Button
     const continueBtn = document.createElement('button');
     continueBtn.type = 'button';
     continueBtn.className = 'ob-primary-btn';
     continueBtn.textContent = 'Continuer';
-    continueBtn.disabled = !userName.trim();
+    continueBtn.disabled = !isStep1Valid();
 
     function goNext() {
-      if (!userName.trim()) return;
+      if (!isStep1Valid()) return;
       step = 2;
       render();
     }
 
-    input.addEventListener('input', (e) => {
+    nameInput.addEventListener('input', (e) => {
       userName = e.target.value;
       updateAvatarPreview(avatarCircle);
-      continueBtn.disabled = !userName.trim();
+      continueBtn.disabled = !isStep1Valid();
     });
 
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && userName.trim()) {
-        goNext();
-      }
+    ageInput.addEventListener('input', (e) => {
+      userAge = e.target.value;
+      continueBtn.disabled = !isStep1Valid();
+    });
+
+    [nameInput, ageInput].forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && isStep1Valid()) {
+          goNext();
+        }
+      });
     });
 
     continueBtn.addEventListener('click', goNext);
@@ -203,8 +221,7 @@ export function renderOnboardingPage(onComplete) {
     body.appendChild(title);
     body.appendChild(sub);
     body.appendChild(avatarWrap);
-    body.appendChild(fieldGroup);
-    body.appendChild(goalGroup);
+    body.appendChild(fieldsGrid);
     body.appendChild(continueBtn);
     section.appendChild(body);
   }

@@ -210,11 +210,18 @@ body {
   box-shadow: 0 0 0 2.5px #0F172A;
 }
 
+.ob-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 112px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
 .ob-field {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin-bottom: 12px;
+  min-width: 0;
 }
 
 .ob-label {

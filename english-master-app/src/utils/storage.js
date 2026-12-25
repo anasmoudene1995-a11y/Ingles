@@ -10,8 +10,8 @@ const DEFAULT_PROGRESS = {
 
 const DEFAULT_PROFILE = {
   userName: '',
+  userAge: '',
   userAvatarColor: '#0487D2',
-  dailyGoal: 10,
   userLevel: 'beginners',
   onboardingDone: false
 };

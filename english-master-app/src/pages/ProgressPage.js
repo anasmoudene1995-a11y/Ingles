@@ -10,7 +10,7 @@ export function renderProgressPage(onResetProfile) {
 
   const initial = profile.userName ? profile.userName[0].toUpperCase() : 'I';
   const levelLabel = profile.userLevel === 'intermediate' ? 'Intermediate' : 'Beginners';
-  const goalLabel = `Objectif : ${profile.dailyGoal || 10} min/j`;
+  const ageSuffix = profile.userAge ? ` · ${profile.userAge} ans` : '';
 
   section.innerHTML = `
     <header class="page-header">
@@ -23,7 +23,7 @@ export function renderProgressPage(onResetProfile) {
         <span class="profile-summary-avatar" id="prog-avatar"></span>
         <div class="profile-summary-info">
           <strong class="profile-summary-name" id="prog-name"></strong>
-          <span class="profile-summary-meta">${levelLabel} · ${goalLabel}</span>
+          <span class="profile-summary-meta">${levelLabel}${ageSuffix}</span>
         </div>
       </div>
       <button type="button" class="profile-edit-btn" id="btn-reset-profile">
