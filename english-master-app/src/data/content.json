@@ -1,0 +1,290 @@
+{
+  "version": "1.0.0",
+  "source": "rong-chang.com",
+  "lastUpdated": "2026-12-25",
+
+  "levels": {
+    "beginners": {
+      "label": "Beginners",
+      "desc": "Bases & premiers pas",
+      "cards": [
+        {
+          "id": "speaking",
+          "title": "Speaking & Dictation",
+          "subtitle": "Oral & dictées",
+          "icon": "mic",
+          "tone": "blue",
+          "lessonCount": 4
+        },
+        {
+          "id": "reading",
+          "title": "Reading & Stories",
+          "subtitle": "Lectures graduées",
+          "icon": "book",
+          "tone": "emerald",
+          "lessonCount": 18
+        },
+        {
+          "id": "grammar",
+          "title": "Grammar & Sentences",
+          "subtitle": "12 Temps & exercices",
+          "icon": "pen",
+          "tone": "indigo",
+          "lessonCount": 2
+        }
+      ],
+      "categories": {
+        "speaking": {
+          "title": "Speaking & Dictation",
+          "desc": "Conversations orales et exercices de dictée pour débutants",
+          "icon": "mic",
+          "tone": "blue",
+          "lessons": [
+            {
+              "id": "speak-kindergarten",
+              "badge": "01",
+              "title": "Speak Kindergarten English",
+              "desc": "Conversations simples pour les tout-petits",
+              "source": "rong-chang.com/kindergarten/",
+              "type": "speaking",
+              "level": "beginners",
+              "audio": true,
+              "wordCount": "~30 mots",
+              "content": {
+                "dialogue": [
+                  { "speaker": "A", "text": "Hello! What is your name?" },
+                  { "speaker": "B", "text": "My name is Tom." },
+                  { "speaker": "A", "text": "Nice to meet you, Tom." },
+                  { "speaker": "B", "text": "Nice to meet you too!" }
+                ],
+                "vocabulary": ["hello", "name", "nice", "meet", "you"],
+                "translation": "Bonjour ! Comment t'appelles-tu ? / Je m'appelle Tom. / Enchanté de te rencontrer, Tom. / Enchanté de te rencontrer aussi !"
+              }
+            },
+            {
+              "id": "speaking-is-easy",
+              "badge": "02",
+              "title": "Speaking Is Easy",
+              "desc": "Écoute et pratique orale par thème",
+              "source": "rong-chang.com/easyspeak/",
+              "type": "speaking",
+              "level": "beginners",
+              "audio": true,
+              "wordCount": "~50 mots",
+              "content": {
+                "dialogue": [
+                  { "speaker": "A", "text": "How are you today?" },
+                  { "speaker": "B", "text": "I am fine, thank you." },
+                  { "speaker": "A", "text": "What do you do every day?" },
+                  { "speaker": "B", "text": "I wake up at 7 o'clock." }
+                ],
+                "vocabulary": ["today", "fine", "thank you", "every day", "wake up"],
+                "translation": "Comment vas-tu aujourd'hui ? / Je vais bien, merci. / Que fais-tu chaque jour ? / Je me réveille à 7 heures."
+              }
+            },
+            {
+              "id": "easy-conversations",
+              "badge": "03",
+              "title": "Easy Conversations",
+              "desc": "Dialogues courts du quotidien",
+              "source": "rong-chang.com/easy-conversations/",
+              "type": "conversation",
+              "level": "beginners",
+              "audio": true,
+              "wordCount": "~60 mots",
+              "content": {
+                "dialogue": [
+                  { "speaker": "A", "text": "Where do you live?" },
+                  { "speaker": "B", "text": "I live in Paris." },
+                  { "speaker": "A", "text": "Is Paris a big city?" },
+                  { "speaker": "B", "text": "Yes, it is very big." }
+                ],
+                "vocabulary": ["where", "live", "city", "big", "yes"],
+                "translation": "Où habites-tu ? / J'habite à Paris. / Est-ce que Paris est une grande ville ? / Oui, elle est très grande."
+              }
+            },
+            {
+              "id": "beginners-dictation",
+              "badge": "04",
+              "title": "Beginners' Dictation",
+              "desc": "Exercices de dictée progressifs",
+              "source": "rong-chang.com/beginners-dictation/",
+              "type": "dictation",
+              "level": "beginners",
+              "audio": true,
+              "wordCount": "~100 mots",
+              "content": {
+                "text": "The cat is on the mat. The dog is under the table. The bird is in the cage.",
+                "vocabulary": ["cat", "dog", "bird", "mat", "table", "cage"],
+                "translation": "Le chat est sur le tapis. Le chien est sous la table. L'oiseau est dans la cage."
+              }
+            }
+          ]
+        },
+        "reading": {
+          "title": "Reading & Stories",
+          "desc": "Lectures graduées et histoires pour débutants",
+          "icon": "book",
+          "tone": "emerald",
+          "lessons": [
+            { "id": "reading-children-1", "badge": "01", "title": "Start Reading for Children (I)", "desc": "Simple present tense, 50 words per passage", "source": "rong-chang.com/kidsenglish/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "50 mots" },
+            { "id": "reading-children-2", "badge": "02", "title": "Start Reading for Children (II)", "desc": "Simple present tense, 50 words per passage", "source": "rong-chang.com/kidsenglish2/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "50 mots" },
+            { "id": "reading-children-3", "badge": "03", "title": "Start Reading for Children (III)", "desc": "100 short essays to improve children's reading", "source": "rong-chang.com/kidsenglish3/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "100 mots" },
+            { "id": "english-children-1", "badge": "04", "title": "English for Children (I)", "desc": "Simple present tense, + audio & exercises", "source": "rong-chang.com/easykids/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "60 mots" },
+            { "id": "english-children-2", "badge": "05", "title": "English for Children (II)", "desc": "125 short stories + audio & exercises", "source": "rong-chang.com/children/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "80 mots" },
+            { "id": "english-level-1", "badge": "06", "title": "English Level 1", "desc": "Simple present tense, 50-word passages written for beginners", "source": "rong-chang.com/begin1/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "50 mots" },
+            { "id": "english-level-2", "badge": "07", "title": "English Level 2", "desc": "Short essays for English beginners + audio & exercises", "source": "rong-chang.com/begin2/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "80 mots" },
+            { "id": "english-level-3", "badge": "08", "title": "English Level 3", "desc": "More short essays for English beginners", "source": "rong-chang.com/begin3/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "100 mots" },
+            { "id": "english-level-4", "badge": "09", "title": "English Level 4", "desc": "More short essays for English beginners", "source": "rong-chang.com/begin4/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "120 mots" },
+            { "id": "english-level-5", "badge": "10", "title": "English Level 5", "desc": "100 essays for beginners to transition to intermediate level", "source": "rong-chang.com/begin5/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "150 mots" },
+            { "id": "english-level-6", "badge": "11", "title": "English Level 6", "desc": "100 essays for intermediate learners to improve English", "source": "rong-chang.com/begin6/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "200 mots" },
+            { "id": "graded-reading-1", "badge": "12", "title": "Graded Reading 1", "desc": "100 easy short stories for beginners", "source": "rong-chang.com/gradedread1/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "100 mots" },
+            { "id": "graded-reading-2", "badge": "13", "title": "Graded Reading 2", "desc": "New short stories for beginners", "source": "rong-chang.com/gradedread2/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "100 mots" },
+            { "id": "graded-reading-3", "badge": "14", "title": "Graded Reading 3", "desc": "New short stories for low intermediate learners", "source": "rong-chang.com/gradedread3/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "120 mots" },
+            { "id": "super-easy-reading-1", "badge": "15", "title": "ESL Super Easy Reading (I)", "desc": "Simple present tense, + audio & exercises", "source": "rong-chang.com/nnse/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "40 mots" },
+            { "id": "super-easy-reading-2", "badge": "16", "title": "ESL Super Easy Reading (II)", "desc": "51 essays (100 words each), easy to understand", "source": "rong-chang.com/nnse2/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "100 mots" },
+            { "id": "easy-reading-1", "badge": "17", "title": "ESL Easy Reading (I)", "desc": "200 short stories + audio & exercises", "source": "rong-chang.com/nse/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "150 mots" },
+            { "id": "easy-reading-2", "badge": "18", "title": "ESL Easy Reading (II)", "desc": "200 short stories + audio & exercises", "source": "rong-chang.com/ne/", "type": "reading", "level": "beginners", "audio": true, "wordCount": "150 mots" }
+          ]
+        },
+        "grammar": {
+          "title": "Grammar & Sentences",
+          "desc": "Grammaire et construction de phrases pour débutants",
+          "icon": "pen",
+          "tone": "indigo",
+          "lessons": [
+            { "id": "easy-grammar-exercises", "badge": "19", "title": "Easy Grammar Exercises", "desc": "27 sets of easy grammar exercises on 9 grammar forms", "source": "rong-chang.com/ex/easy_grammar_exercises.htm", "type": "grammar", "level": "beginners", "audio": false, "wordCount": "27 exercices" },
+            { "id": "scrambled-sentences", "badge": "20", "title": "Scrambled-Sentence Exercises", "desc": "200 exercises with 1,000 sentences", "source": "rong-chang.com/nse/semx/", "type": "grammar", "level": "beginners", "audio": false, "wordCount": "1000 phrases" }
+          ]
+        }
+      }
+    },
+    "intermediate": {
+      "label": "Intermediate",
+      "desc": "Perfectionnement & fluidité",
+      "cards": [
+        {
+          "id": "speaking",
+          "title": "Speaking & Pronunciation",
+          "subtitle": "Oral & dictées",
+          "icon": "mic",
+          "tone": "blue",
+          "lessonCount": 4
+        },
+        {
+          "id": "reading",
+          "title": "Reading & Culture",
+          "subtitle": "Essais & culture",
+          "icon": "book",
+          "tone": "emerald",
+          "lessonCount": 10
+        },
+        {
+          "id": "grammar",
+          "title": "Grammar & Writing",
+          "subtitle": "Grammaire & phrases",
+          "icon": "pen",
+          "tone": "indigo",
+          "lessonCount": 2
+        }
+      ],
+      "categories": {
+        "speaking": {
+          "title": "Speaking & Pronunciation",
+          "desc": "Conversations orales et pratique de la prononciation pour intermédiaires",
+          "icon": "mic",
+          "tone": "blue",
+          "lessons": [
+            { "id": "speak-english-fast", "badge": "01", "title": "Speak English Fast", "desc": "500 conversations on 26 topics for you to practice speaking", "source": "rong-chang.com/speak/", "type": "speaking", "level": "intermediate", "audio": true, "wordCount": "500 conversations" },
+            { "id": "english-conversations", "badge": "02", "title": "English Conversations", "desc": "More than 1,500 conversations on 25 topics", "source": "rong-chang.com/robot/", "type": "conversation", "level": "intermediate", "audio": true, "wordCount": "1500 conversations" },
+            { "id": "pronunciation-exercises", "badge": "10", "title": "Pronunciation Exercises", "desc": "Exercises created by Michael Climo for ESL students", "source": "rong-chang.com/pronunciation/", "type": "pronunciation", "level": "intermediate", "audio": true, "wordCount": "Exercices de prononciation" },
+            { "id": "online-dictation", "badge": "12", "title": "Online Dictation Exercises", "desc": "100 dictation exercises to practice writing 1,000 sentences", "source": "rong-chang.com/mini-novels/dict/", "type": "dictation", "level": "intermediate", "audio": true, "wordCount": "100 dictées" }
+          ]
+        },
+        "reading": {
+          "title": "Reading & Culture",
+          "desc": "Essais, biographies et culture américaine pour intermédiaires",
+          "icon": "book",
+          "tone": "emerald",
+          "lessons": [
+            { "id": "graded-reading-4", "badge": "NEW", "isNew": true, "title": "Graded Reading 4", "desc": "New short stories for low intermediate learners", "source": "rong-chang.com/gradedread4/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "100 mots" },
+            { "id": "graded-reading-5", "badge": "NEW", "isNew": true, "title": "Graded Reading 5 (New Sciences)", "desc": "100 easy and short essays about new sciences", "source": "rong-chang.com/gradedread5/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "120 mots" },
+            { "id": "usa-immigrants", "badge": "01", "title": "English for USA Immigrants", "desc": "What immigrants need to know in the USA", "source": "rong-chang.com/immigrants/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "150 mots" },
+            { "id": "american-culture", "badge": "02", "title": "American Culture and Customs", "desc": "Excellent free ESL online reading materials", "source": "rong-chang.com/customs/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "200 mots" },
+            { "id": "young-couple-usa", "badge": "03", "title": "A Young Couple's Life in the USA", "desc": "A novel written for English learners to enjoy", "source": "rong-chang.com/usalife/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "300 mots" },
+            { "id": "intermediate-learners-1", "badge": "04", "title": "English for Intermediate Learners (I)", "desc": "265 short stories + audio & exercises", "source": "rong-chang.com/eslread/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "200 mots" },
+            { "id": "intermediate-learners-2", "badge": "05", "title": "English for Intermediate Learners (II)", "desc": "155 short stories + audio & exercises", "source": "rong-chang.com/qa2/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "200 mots" },
+            { "id": "america-is-great", "badge": "06", "title": "America Is Great", "desc": "100 essays for you to practice and improve reading", "source": "rong-chang.com/essays/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "200 mots" },
+            { "id": "this-is-america", "badge": "07", "title": "This Is America", "desc": "Mini-novels for English learners to learn about American life", "source": "rong-chang.com/mini-novels/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "400 mots" },
+            { "id": "100-american-people", "badge": "08", "title": "The 100 American People", "desc": "Short essays on 100 well-known Americans", "source": "rong-chang.com/people/", "type": "reading", "level": "intermediate", "audio": true, "wordCount": "150 mots" }
+          ]
+        },
+        "grammar": {
+          "title": "Grammar & Writing",
+          "desc": "Grammaire avancée et pratique de l'écriture pour intermédiaires",
+          "icon": "pen",
+          "tone": "indigo",
+          "lessons": [
+            { "id": "advanced-grammar", "badge": "09", "title": "Advanced Grammar Exercises", "desc": "112 sets of high-quality exercises on 17 grammar forms", "source": "rong-chang.com/ex/", "type": "grammar", "level": "intermediate", "audio": false, "wordCount": "112 exercices" },
+            { "id": "sentence-structure", "badge": "11", "title": "Sentence Structure Writing Practice", "desc": "32 sets of exercises on 15 grammar forms", "source": "rong-chang.com/writing/", "type": "grammar", "level": "intermediate", "audio": false, "wordCount": "32 exercices" }
+          ]
+        }
+      }
+    }
+  },
+
+  "extras": {
+    "label": "Extras",
+    "desc": "Ressources complémentaires pour aller plus loin",
+    "items": [
+      { "id": "travel-english", "badge": "01", "title": "Travel English", "desc": "100 sentences you need to use when you travel abroad", "source": "rong-chang.com/travel/", "type": "travel", "icon": "plane", "tone": "blue", "wordCount": "100 phrases" },
+      { "id": "vocabulary-lists", "badge": "02", "title": "Vocabulary Lists", "desc": "For High-Intermediate English Learners", "source": "rong-chang.com/wordlists/", "type": "vocabulary", "icon": "book", "tone": "emerald", "wordCount": "Listes thématiques" },
+      { "id": "proverbs", "badge": "03", "title": "Proverbs", "desc": "Proverbs categorized by subjects", "source": "rong-chang.com/proverbs/", "type": "proverbs", "icon": "sparkles", "tone": "amber", "wordCount": "Proverbes classés" },
+      { "id": "proper-nouns", "badge": "04", "title": "Pronunciation of Proper Nouns", "desc": "Names of people, cities, and fruits", "source": "rong-chang.com/namesdict/", "type": "pronunciation", "icon": "mic", "tone": "violet", "wordCount": "Noms propres" },
+      { "id": "american-songs", "badge": "05", "title": "American Songs", "desc": "Well-known American songs in American history", "source": "rong-chang.com/americansongs/", "type": "songs", "icon": "music", "tone": "coral", "wordCount": "Chansons américaines" }
+    ]
+  },
+
+  "tenses": {
+    "label": "Les 12 Temps Anglais",
+    "desc": "Présent, Passé, Futur × Simple, Continuous, Perfect, Perfect Continuous",
+    "groups": [
+      {
+        "id": "present",
+        "label": "PRÉSENT",
+        "englishLabel": "Present",
+        "color": "#0487D2",
+        "tenses": [
+          { "id": "present-simple", "name": "Present Simple", "frName": "Présent simple", "formula": "Sujet + verbe base", "summary": "Habitudes, vérités générales, faits permanents.", "example": "She wakes up at 7 every day.", "group": "present" },
+          { "id": "present-continuous", "name": "Present Continuous", "frName": "Présent continu", "formula": "Sujet + be + verbe-ing", "summary": "Action en cours maintenant.", "example": "He is eating breakfast.", "group": "present" },
+          { "id": "present-perfect", "name": "Present Perfect", "frName": "Passé composé", "formula": "Sujet + have/has + participe passé", "summary": "Action passée avec lien au présent.", "example": "They have visited Paris.", "group": "present" },
+          { "id": "present-perfect-continuous", "name": "Present Perfect Continuous", "frName": "Passé composé continu", "formula": "Sujet + have/has + been + verbe-ing", "summary": "Action commencée dans le passé et toujours en cours.", "example": "I have been waiting for 30 minutes.", "group": "present" }
+        ]
+      },
+      {
+        "id": "past",
+        "label": "PASSÉ",
+        "englishLabel": "Past",
+        "color": "#62B3E3",
+        "tenses": [
+          { "id": "past-simple", "name": "Past Simple", "frName": "Prétérit", "formula": "Sujet + verbe passé", "summary": "Action terminée dans le passé.", "example": "She went to school yesterday.", "group": "past" },
+          { "id": "past-continuous", "name": "Past Continuous", "frName": "Passé continu", "formula": "Sujet + was/were + verbe-ing", "summary": "Action en cours à un moment précis du passé.", "example": "They were playing football.", "group": "past" },
+          { "id": "past-perfect", "name": "Past Perfect", "frName": "Plus-que-parfait", "formula": "Sujet + had + participe passé", "summary": "Action terminée avant une autre action passée.", "example": "He had left before I arrived.", "group": "past" },
+          { "id": "past-perfect-continuous", "name": "Past Perfect Continuous", "frName": "Plus-que-parfait continu", "formula": "Sujet + had + been + verbe-ing", "summary": "Action en cours avant une autre action passée.", "example": "She had been working there for years.", "group": "past" }
+        ]
+      },
+      {
+        "id": "future",
+        "label": "FUTUR",
+        "englishLabel": "Future",
+        "color": "#FFDF37",
+        "tenses": [
+          { "id": "future-simple", "name": "Future Simple", "frName": "Futur simple", "formula": "Sujet + will + verbe base", "summary": "Prédiction, décision spontanée, promesse.", "example": "It will rain tomorrow.", "group": "future" },
+          { "id": "future-continuous", "name": "Future Continuous", "frName": "Futur continu", "formula": "Sujet + will be + verbe-ing", "summary": "Action en cours à un moment précis du futur.", "example": "They will be traveling at 8 PM.", "group": "future" },
+          { "id": "future-perfect", "name": "Future Perfect", "frName": "Futur antérieur", "formula": "Sujet + will have + participe passé", "summary": "Action terminée avant un moment futur.", "example": "I will have finished by 5 PM.", "group": "future" },
+          { "id": "future-perfect-continuous", "name": "Future Perfect Continuous", "frName": "Futur antérieur continu", "formula": "Sujet + will have been + verbe-ing", "summary": "Durée d'une action jusqu'à un moment futur.", "example": "She will have been studying for 3 hours.", "group": "future" }
+        ]
+      }
+    ]
+  }
+}

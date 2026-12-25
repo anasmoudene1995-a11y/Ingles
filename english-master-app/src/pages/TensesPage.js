@@ -1,7 +1,7 @@
 import tensesData from '../data/tenses/tenses.json';
 import { createLessonCard } from '../components/LessonCard.js';
 
-export function renderTensesPage() {
+export function renderTensesPage(onNavigate) {
   const section = document.createElement('section');
   section.className = 'page page--tenses';
 
@@ -28,7 +28,12 @@ export function renderTensesPage() {
 
     const items = tensesData.tenses.filter((t) => t.group === group.id);
     items.forEach((tense) => {
-      grid.appendChild(createLessonCard(tense, group.color));
+      const card = createLessonCard(tense, group.color);
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => {
+        onNavigate({ type: 'tense', tenseId: tense.id, groupId: group.id });
+      });
+      grid.appendChild(card);
     });
 
     groupWrapper.appendChild(grid);

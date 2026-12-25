@@ -44,16 +44,18 @@ export function renderHomePage(onNavigate, profile = {}, onLogout = null, animat
   }
 
   function handleModuleClick(item, categoryTitle) {
-    if (item.actionTab) {
-      onNavigate(item.actionTab);
+    if (item.actionTab === 'exercises') {
+      onNavigate({ type: 'exercise' });
       return;
     }
-    selectedModule = {
-      ...item,
-      categoryTitle,
-      levelLabel: activeView === 'extras' ? 'Extras' : catalog[activeLevel].label
-    };
-    render();
+    // Déterminer le levelId et categoryId depuis le contexte
+    const isExtras = activeView === 'extras';
+    onNavigate({
+      type: 'module',
+      moduleId: item.id,
+      levelId: isExtras ? 'extras' : activeLevel,
+      categoryId: isExtras ? 'extras' : (activeCategory || 'extras')
+    });
   }
 
   function renderModuleDetailView() {

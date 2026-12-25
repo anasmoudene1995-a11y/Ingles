@@ -2,14 +2,14 @@ import { Wrench } from 'lucide';
 import exercisesData from '../data/exercises/exercises.json';
 import { createIcon } from '../utils/icons.js';
 
-export function renderExercisesPage() {
+export function renderExercisesPage(onNavigate, profile) {
   const section = document.createElement('section');
   section.className = 'page page--exercises';
 
   const categoriesHtml = exercisesData.categories
     .map(
       (cat) => `
-      <div class="category-chip">
+      <div class="category-chip" id="chip-${cat.id}">
         <span>${cat.label}</span>
         <small>Bientôt disponible</small>
       </div>
@@ -31,6 +31,21 @@ export function renderExercisesPage() {
   `;
 
   section.querySelector('#ex-icon-slot').appendChild(createIcon(Wrench, { size: 28 }));
+
+  // Activer le premier chip comme exercice disponible
+  const firstChipId = exercisesData.categories[0]?.id;
+  if (firstChipId) {
+    const firstChip = section.querySelector(`#chip-${firstChipId}`);
+    if (firstChip) {
+      firstChip.style.background = 'rgba(4, 135, 210, 0.05)';
+      firstChip.style.borderColor = 'rgba(4, 135, 210, 0.3)';
+      firstChip.querySelector('small').textContent = 'Disponible';
+      firstChip.querySelector('small').style.color = '#0487D2';
+      firstChip.addEventListener('click', () => {
+        onNavigate({ type: 'exercise' });
+      });
+    }
+  }
 
   return section;
 }
