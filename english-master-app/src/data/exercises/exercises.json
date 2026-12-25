@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "fill-blank", "label": "Textes à trous" },
+    { "id": "transform", "label": "Transformations" },
+    { "id": "scramble", "label": "Phrases mélangées" },
+    { "id": "error-hunt", "label": "Chasse à l'erreur" },
+    { "id": "dictation", "label": "Audio & Dictée" }
+  ],
+  "items": []
+}

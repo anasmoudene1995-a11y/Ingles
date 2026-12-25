@@ -1,0 +1,144 @@
+{
+  "groups": [
+    {
+      "id": "present",
+      "label": "Présent",
+      "englishLabel": "Present",
+      "color": "#2563eb"
+    },
+    {
+      "id": "past",
+      "label": "Passé",
+      "englishLabel": "Past",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "future",
+      "label": "Futur",
+      "englishLabel": "Future",
+      "color": "#059669"
+    }
+  ],
+  "tenses": [
+    {
+      "id": "present-simple",
+      "group": "present",
+      "aspect": "Simple",
+      "name": "Present Simple",
+      "frName": "Présent simple",
+      "formula": "S + V(s/es)",
+      "example": "She works every morning.",
+      "summary": "Habitudes, vérités générales et faits permanents."
+    },
+    {
+      "id": "present-continuous",
+      "group": "present",
+      "aspect": "Continuous",
+      "name": "Present Continuous",
+      "frName": "Présent continu",
+      "formula": "S + am/is/are + V-ing",
+      "example": "They are studying right now.",
+      "summary": "Actions en cours au moment où l'on parle ou temporaires."
+    },
+    {
+      "id": "present-perfect",
+      "group": "present",
+      "aspect": "Perfect",
+      "name": "Present Perfect",
+      "frName": "Passé composé / Présent parfait",
+      "formula": "S + have/has + V3",
+      "example": "I have finished my homework.",
+      "summary": "Action passée liée au présent, expérience ou bilan."
+    },
+    {
+      "id": "present-perfect-continuous",
+      "group": "present",
+      "aspect": "Perfect Continuous",
+      "name": "Present Perfect Continuous",
+      "frName": "Présent parfait continu",
+      "formula": "S + have/has + been + V-ing",
+      "example": "He has been reading for two hours.",
+      "summary": "Action commencée dans le passé qui dure encore."
+    },
+    {
+      "id": "past-simple",
+      "group": "past",
+      "aspect": "Simple",
+      "name": "Past Simple",
+      "frName": "Prétérit / Passé simple",
+      "formula": "S + V2 (ou V-ed)",
+      "example": "We visited London last year.",
+      "summary": "Action terminée à un moment précis du passé."
+    },
+    {
+      "id": "past-continuous",
+      "group": "past",
+      "aspect": "Continuous",
+      "name": "Past Continuous",
+      "frName": "Passé continu",
+      "formula": "S + was/were + V-ing",
+      "example": "I was cooking when you called.",
+      "summary": "Action en cours à un moment donné du passé."
+    },
+    {
+      "id": "past-perfect",
+      "group": "past",
+      "aspect": "Perfect",
+      "name": "Past Perfect",
+      "frName": "Plus-que-parfait",
+      "formula": "S + had + V3",
+      "example": "The train had left before we arrived.",
+      "summary": "Action antérieure à une autre action passée."
+    },
+    {
+      "id": "past-perfect-continuous",
+      "group": "past",
+      "aspect": "Perfect Continuous",
+      "name": "Past Perfect Continuous",
+      "frName": "Plus-que-parfait continu",
+      "formula": "S + had + been + V-ing",
+      "example": "She had been waiting for an hour.",
+      "summary": "Durée d'une action avant un moment du passé."
+    },
+    {
+      "id": "future-simple",
+      "group": "future",
+      "aspect": "Simple",
+      "name": "Future Simple",
+      "frName": "Futur simple",
+      "formula": "S + will + V",
+      "example": "I will call you tomorrow.",
+      "summary": "Décision spontanée, prédiction ou promesse."
+    },
+    {
+      "id": "future-continuous",
+      "group": "future",
+      "aspect": "Continuous",
+      "name": "Future Continuous",
+      "frName": "Futur continu",
+      "formula": "S + will be + V-ing",
+      "example": "This time tomorrow, we will be flying.",
+      "summary": "Action qui sera en cours à un moment précis du futur."
+    },
+    {
+      "id": "future-perfect",
+      "group": "future",
+      "aspect": "Perfect",
+      "name": "Future Perfect",
+      "frName": "Futur antérieur",
+      "formula": "S + will have + V3",
+      "example": "By Friday, I will have completed the report.",
+      "summary": "Action qui sera achevée avant un moment futur."
+    },
+    {
+      "id": "future-perfect-continuous",
+      "group": "future",
+      "aspect": "Perfect Continuous",
+      "name": "Future Perfect Continuous",
+      "frName": "Futur antérieur continu",
+      "formula": "S + will have been + V-ing",
+      "example": "Next month, I will have been living here for five years.",
+      "summary": "Durée d'une action jusqu'à un point donné du futur."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "beginners": {
+    "label": "Beginners",
+    "cards": [
+      {
+        "id": "speaking",
+        "title": "Speaking & Dictation",
+        "subtitle": "4 cours · Oral & dictées",
+        "icon": "mic",
+        "tone": "blue"
+      },
+      {
+        "id": "reading",
+        "title": "Reading & Stories",
+        "subtitle": "18 séries · Lectures graduées",
+        "icon": "book",
+        "tone": "emerald"
+      },
+      {
+        "id": "grammar",
+        "title": "Grammar & Sentences",
+        "subtitle": "2 séries · 12 Temps & exercices",
+        "icon": "pen",
+        "tone": "indigo"
+      }
+    ],
+    "categories": {
+      "speaking": [
+        { "id": "speak-kindergarten", "badge": "01", "title": "Speak Kindergarten English", "desc": "Conversations simples pour débuter" },
+        { "id": "speaking-is-easy", "badge": "02", "title": "Speaking Is Easy", "desc": "Écoute et pratique orale par thème" },
+        { "id": "easy-conversations", "badge": "03", "title": "Easy Conversations", "desc": "Dialogues courts du quotidien" },
+        { "id": "beginners-dictation", "badge": "04", "title": "Beginners' Dictation", "desc": "Exercices de dictée progressifs" }
+      ],
+      "reading": [
+        { "id": "reading-children-1", "badge": "01", "title": "Start Reading for Children (I)", "desc": "Premières histoires simples" },
+        { "id": "reading-children-2", "badge": "02", "title": "Start Reading for Children (II)", "desc": "Suite des récits courts pour débutants" },
+        { "id": "reading-children-3", "badge": "03", "title": "Start Reading for Children (III)", "desc": "Histoires faciles pour consolider la lecture" },
+        { "id": "english-children-1", "badge": "04", "title": "English for Children (I)", "desc": "Textes courts du quotidien pour débuter" },
+        { "id": "english-children-2", "badge": "05", "title": "English for Children (II)", "desc": "Nouvelles scènes simples et accessibles" },
+        { "id": "english-level-1", "badge": "06", "title": "English Level 1", "desc": "Lectures graduées niveau 1" },
+        { "id": "english-level-2", "badge": "07", "title": "English Level 2", "desc": "Lectures graduées niveau 2" },
+        { "id": "english-level-3", "badge": "08", "title": "English Level 3", "desc": "Lectures graduées niveau 3" },
+        { "id": "english-level-4", "badge": "09", "title": "English Level 4", "desc": "Lectures graduées niveau 4" },
+        { "id": "english-level-5", "badge": "10", "title": "English Level 5", "desc": "Lectures graduées niveau 5" },
+        { "id": "english-level-6", "badge": "11", "title": "English Level 6", "desc": "Lectures graduées niveau 6" },
+        { "id": "graded-reading-1", "badge": "12", "title": "Graded Reading 1", "desc": "Série de lecture progressive 1" },
+        { "id": "graded-reading-2", "badge": "13", "title": "Graded Reading 2", "desc": "Série de lecture progressive 2" },
+        { "id": "graded-reading-3", "badge": "14", "title": "Graded Reading 3", "desc": "Série de lecture progressive 3" },
+        { "id": "super-easy-reading-1", "badge": "15", "title": "Super Easy Reading (I)", "desc": "Textes très courts à vocabulaire de base" },
+        { "id": "super-easy-reading-2", "badge": "16", "title": "Super Easy Reading (II)", "desc": "Suite des textes très faciles" },
+        { "id": "easy-reading-1", "badge": "17", "title": "Easy Reading (I)", "desc": "Récits simples pour gagner en fluidité" },
+        { "id": "easy-reading-2", "badge": "18", "title": "Easy Reading (II)", "desc": "Lectures faciles pour progresser" }
+      ],
+      "grammar": [
+        { "id": "easy-grammar-exercises", "badge": "19", "title": "Easy Grammar Exercises", "desc": "Relié à l'onglet 12 Temps & Exercices", "actionTab": "exercises" },
+        { "id": "scrambled-sentences", "badge": "20", "title": "Scrambled-Sentence Exercises", "desc": "Exercices de remise en ordre" }
+      ]
+    }
+  },
+  "intermediate": {
+    "label": "Intermediate",
+    "cards": [
+      {
+        "id": "speaking",
+        "title": "Speaking & Pronunciation",
+        "subtitle": "4 cours · Oral & dictées",
+        "icon": "mic",
+        "tone": "blue"
+      },
+      {
+        "id": "reading",
+        "title": "Reading & Culture",
+        "subtitle": "10 séries · Essais & culture",
+        "icon": "book",
+        "tone": "emerald"
+      },
+      {
+        "id": "grammar",
+        "title": "Grammar & Writing",
+        "subtitle": "2 séries · Grammaire & phrases",
+        "icon": "pen",
+        "tone": "indigo"
+      }
+    ],
+    "categories": {
+      "speaking": [
+        { "id": "speak-english-fast", "badge": "01", "title": "Speak English Fast", "desc": "Conversations rapides par thème" },
+        { "id": "english-conversations", "badge": "02", "title": "English Conversations", "desc": "Dialogues intermédiaires variés" },
+        { "id": "pronunciation-exercises", "badge": "10", "title": "Pronunciation Exercises", "desc": "Entraînement ciblé à la prononciation" },
+        { "id": "online-dictation", "badge": "12", "title": "Online Dictation Exercises", "desc": "Dictées audio progressives" }
+      ],
+      "reading": [
+        { "id": "graded-reading-4", "badge": "NEW", "isNew": true, "title": "Graded Reading 4", "desc": "Lectures graduées intermédiaires" },
+        { "id": "graded-reading-5", "badge": "NEW", "isNew": true, "title": "Graded Reading 5 (New Sciences)", "desc": "Articles scientifiques accessibles" },
+        { "id": "usa-immigrants", "badge": "01", "title": "English for USA Immigrants", "desc": "Situations pratiques de la vie quotidienne" },
+        { "id": "american-culture", "badge": "02", "title": "American Culture and Customs", "desc": "Découverte des coutumes américaines" },
+        { "id": "young-couple-usa", "badge": "03", "title": "A Young Couple's Life in the USA", "desc": "Récit suivi de la vie quotidienne" },
+        { "id": "intermediate-learners-1", "badge": "04", "title": "English for Intermediate Learners (I)", "desc": "Textes intermédiaires partie I" },
+        { "id": "intermediate-learners-2", "badge": "05", "title": "English for Intermediate Learners (II)", "desc": "Textes intermédiaires partie II" },
+        { "id": "america-is-great", "badge": "06", "title": "America Is Great", "desc": "Essais courts sur la société" },
+        { "id": "this-is-america", "badge": "07", "title": "This Is America", "desc": "Récits et portraits culturels" },
+        { "id": "100-american-people", "badge": "08", "title": "The 100 American People", "desc": "Biographies courtes et accessibles" }
+      ],
+      "grammar": [
+        { "id": "advanced-grammar", "badge": "09", "title": "Advanced Grammar Exercises", "desc": "Exercices avancés sur les 12 Temps", "actionTab": "exercises" },
+        { "id": "sentence-structure", "badge": "11", "title": "Sentence Structure Writing Practice", "desc": "Construction et rédaction de phrases" }
+      ]
+    }
+  },
+  "extras": {
+    "label": "Extras",
+    "items": [
+      { "id": "travel-english", "badge": "01", "title": "Travel English", "desc": "Phrases essentielles pour voyager", "icon": "plane" },
+      { "id": "vocabulary-lists", "badge": "02", "title": "Vocabulary Lists", "desc": "Listes de vocabulaire thématique", "icon": "book" },
+      { "id": "proverbs", "badge": "03", "title": "Proverbs", "desc": "Proverbes anglais courants expliqués", "icon": "sparkles" },
+      { "id": "proper-nouns", "badge": "04", "title": "Pronunciation of Proper Nouns", "desc": "Prononciation des noms propres", "icon": "mic" },
+      { "id": "american-songs", "badge": "05", "title": "American Songs", "desc": "Chansons américaines et paroles", "icon": "music" }
+    ]
+  }
+}
