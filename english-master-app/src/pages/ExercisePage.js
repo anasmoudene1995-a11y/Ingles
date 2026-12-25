@@ -1,6 +1,5 @@
-import { ArrowLeft, CheckCircle2, XCircle, RefreshCw } from 'lucide';
-import { createIcon } from '../utils/icons.js';
-import content from '../data/content.json';
+import { ArrowLeft, CheckCircle2, RefreshCw } from 'lucide';
+import { createIconEl } from '../utils/icons.js';
 
 const EXERCISES = [
   {
@@ -49,99 +48,172 @@ export function renderExercisePage(onNavigate, profile) {
   let answered = false;
 
   function renderExercise() {
+    section.innerHTML = '';
+
+    const container = document.createElement('div');
+    container.className = 'exercise-page';
+    section.appendChild(container);
+
     const ex = EXERCISES[currentIndex];
-    const progress = Math.round(((currentIndex + 1) / EXERCISES.length) * 100);
 
-    section.innerHTML = `
-      <div class="exercise-page">
-        <div class="exercise-header">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-            <button class="back-btn back-btn--glass" id="btn-back">
-              ${createIcon(ArrowLeft, { size: 17 }).outerHTML} Retour
-            </button>
-            <span style="font-size: 13px; color: #94A3B8; font-weight: 500;">Exercice ${currentIndex + 1} / ${EXERCISES.length}</span>
-          </div>
-          <h1>Exercices — 12 Temps</h1>
-          <p>Choisis la bonne réponse pour compléter la phrase.</p>
-        </div>
+    // En-tête
+    const header = document.createElement('div');
+    header.className = 'exercise-header';
+    container.appendChild(header);
 
-        <div style="background: rgba(4, 135, 210, 0.05); border: 1px solid rgba(4, 135, 210, 0.1); border-radius: 10px; padding: 14px; margin-bottom: 24px; font-size: 13px; color: #64748B;">
-          Progression : ${currentIndex + 1} / ${EXERCISES.length} · Score : ${score} / ${EXERCISES.length}
-        </div>
+    const headerTop = document.createElement('div');
+    headerTop.style.display = 'flex';
+    headerTop.style.justifyContent = 'space-between';
+    headerTop.style.alignItems = 'center';
+    headerTop.style.marginBottom = '16px';
 
-        <div class="exercise-card">
-          <p class="exercise-question">${currentIndex + 1}. ${ex.question}</p>
-          <div class="exercise-options" id="options-container">
-            ${ex.options.map((opt, i) => `
-              <label class="exercise-option">
-                <input type="radio" name="answer" value="${i}" />
-                ${opt}
-              </label>
-            `).join('')}
-          </div>
-          <div class="exercise-feedback" id="feedback"></div>
-          <div style="margin-top: 20px; display: flex; gap: 10px;">
-            ${answered ? `
-              <button class="exercise-option" id="btn-next" style="background: #0487D2; color: white; border-color: #0487D2; justify-content: center;">
-                ${currentIndex < EXERCISES.length - 1 ? 'Suivant' : 'Terminer'}
-                ${createIcon(RefreshCw, { size: 16 }).outerHTML}
-              </button>
-            ` : `
-              <button class="exercise-option" id="btn-submit" style="background: #0487D2; color: white; border-color: #0487D2; justify-content: center;">
-                Vérifier ${createIcon(CheckCircle2, { size: 16 }).outerHTML}
-              </button>
-            `}
-          </div>
-        </div>
-      </div>
-    `;
-
-    setupEventListeners(ex);
-  }
-
-  function setupEventListeners(ex) {
-    const backBtn = section.querySelector('#btn-back');
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'back-btn back-btn--glass';
+    backBtn.id = 'btn-back';
+    backBtn.appendChild(createIconEl(ArrowLeft, { size: 17 }));
+    backBtn.appendChild(document.createTextNode(' Retour'));
     backBtn.addEventListener('click', () => {
       onNavigate('exercises');
     });
+    headerTop.appendChild(backBtn);
 
-    if (!answered) {
-      const submitBtn = section.querySelector('#btn-submit');
-      submitBtn.addEventListener('click', () => {
-        const selected = section.querySelector('input[name="answer"]:checked');
-        if (!selected) return;
+    const progress = document.createElement('span');
+    progress.style.fontSize = '13px';
+    progress.style.color = '#94A3B8';
+    progress.style.fontWeight = '500';
+    progress.textContent = 'Exercice ' + (currentIndex + 1) + ' / ' + EXERCISES.length;
+    headerTop.appendChild(progress);
+    header.appendChild(headerTop);
 
-        const selectedValue = parseInt(selected.value);
-        answered = true;
+    const h1 = document.createElement('h1');
+    h1.textContent = 'Exercices — 12 Temps';
+    header.appendChild(h1);
 
-        const options = section.querySelectorAll('.exercise-option');
-        const feedback = section.querySelector('#feedback');
+    const p = document.createElement('p');
+    p.textContent = 'Choisis la bonne réponse pour compléter la phrase.';
+    header.appendChild(p);
 
-        options.forEach((opt, i) => {
-          const input = opt.querySelector('input');
-          input.disabled = true;
-          if (i === ex.correct) {
-            opt.style.background = 'rgba(111, 137, 48, 0.1)';
-            opt.style.borderColor = 'rgba(111, 137, 48, 0.3)';
-          } else if (i === selectedValue && i !== ex.correct) {
-            opt.style.background = 'rgba(255, 107, 107, 0.1)';
-            opt.style.borderColor = 'rgba(255, 107, 107, 0.3)';
+    // Progression
+    const progDiv = document.createElement('div');
+    progDiv.style.background = 'rgba(4, 135, 210, 0.05)';
+    progDiv.style.border = '1px solid rgba(4, 135, 210, 0.1)';
+    progDiv.style.borderRadius = '10px';
+    progDiv.style.padding = '14px';
+    progDiv.style.marginBottom = '24px';
+    progDiv.style.fontSize = '13px';
+    progDiv.style.color = '#64748B';
+    progDiv.textContent = 'Progression : ' + (currentIndex + 1) + ' / ' + EXERCISES.length + ' · Score : ' + score + ' / ' + EXERCISES.length;
+    container.appendChild(progDiv);
+
+    // Carte exercice
+    const card = document.createElement('div');
+    card.className = 'exercise-card';
+    container.appendChild(card);
+
+    const question = document.createElement('p');
+    question.className = 'exercise-question';
+    question.textContent = (currentIndex + 1) + '. ' + ex.question;
+    card.appendChild(question);
+
+    const optionsContainer = document.createElement('div');
+    optionsContainer.className = 'exercise-options';
+    optionsContainer.id = 'options-container';
+    card.appendChild(optionsContainer);
+
+    ex.options.forEach(function(opt, i) {
+      const label = document.createElement('label');
+      label.className = 'exercise-option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'answer';
+      input.value = i;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(' ' + opt));
+      optionsContainer.appendChild(label);
+    });
+
+    const feedback = document.createElement('div');
+    feedback.className = 'exercise-feedback';
+    feedback.id = 'feedback';
+    card.appendChild(feedback);
+
+    const btnGroup = document.createElement('div');
+    btnGroup.style.marginTop = '20px';
+    btnGroup.style.display = 'flex';
+    btnGroup.style.gap = '10px';
+    card.appendChild(btnGroup);
+
+    function updateButtons() {
+      btnGroup.innerHTML = '';
+      if (!answered) {
+        const submitBtn = document.createElement('button');
+        submitBtn.id = 'btn-submit';
+        submitBtn.className = 'exercise-option';
+        submitBtn.style.background = '#0487D2';
+        submitBtn.style.color = 'white';
+        submitBtn.style.borderColor = '#0487D2';
+        submitBtn.style.justifyContent = 'center';
+        submitBtn.appendChild(createIconEl(CheckCircle2, { size: 16 }));
+        submitBtn.appendChild(document.createTextNode(' Vérifier'));
+        btnGroup.appendChild(submitBtn);
+
+        submitBtn.addEventListener('click', function() {
+          const selected = optionsContainer.querySelector('input[name="answer"]:checked');
+          if (!selected) return;
+          answered = true;
+          const selectedValue = parseInt(selected.value, 10);
+
+          const labels = optionsContainer.querySelectorAll('.exercise-option');
+          labels.forEach(function(lbl, idx) {
+            const inp = lbl.querySelector('input');
+            inp.disabled = true;
+            if (idx === ex.correct) {
+              lbl.style.background = 'rgba(111, 137, 48, 0.1)';
+              lbl.style.borderColor = 'rgba(111, 137, 48, 0.3)';
+            } else if (idx === selectedValue && idx !== ex.correct) {
+              lbl.style.background = 'rgba(255, 107, 107, 0.1)';
+              lbl.style.borderColor = 'rgba(255, 107, 107, 0.3)';
+            }
+          });
+
+          feedback.className = 'exercise-feedback';
+          if (selectedValue === ex.correct) {
+            score++;
+            feedback.classList.add('exercise-feedback--correct');
+            feedback.textContent = '✅ Correct ! ' + ex.explanation;
+          } else {
+            feedback.classList.add('exercise-feedback--wrong');
+            feedback.textContent = '❌ Incorrect. ' + ex.explanation;
           }
+          feedback.style.display = 'block';
+
+          const submitBtn2 = btnGroup.querySelector('#btn-submit');
+          if (submitBtn2) submitBtn2.style.display = 'none';
+
+          const nextBtn = document.createElement('button');
+          nextBtn.id = 'btn-next';
+          nextBtn.className = 'exercise-option';
+          nextBtn.style.background = '#0487D2';
+          nextBtn.style.color = 'white';
+          nextBtn.style.borderColor = '#0487D2';
+          nextBtn.style.justifyContent = 'center';
+          nextBtn.style.width = '100%';
+          nextBtn.appendChild(createIconEl(RefreshCw, { size: 16 }));
+          nextBtn.appendChild(document.createTextNode(currentIndex < EXERCISES.length - 1 ? ' Suivant' : ' Terminer'));
+          btnGroup.appendChild(nextBtn);
+
+          nextBtn.addEventListener('click', function() {
+            if (currentIndex < EXERCISES.length - 1) {
+              currentIndex++;
+              answered = false;
+              renderExercise();
+            } else {
+              showResults();
+            }
+          });
         });
-
-        if (selectedValue === ex.correct) {
-          score++;
-          feedback.className = 'exercise-feedback exercise-feedback--correct';
-          feedback.textContent = `✅ Correct ! ${ex.explanation}`;
-        } else {
-          feedback.className = 'exercise-feedback exercise-feedback--wrong';
-          feedback.textContent = `❌ Incorrect. ${ex.explanation}`;
-        }
-        feedback.style.display = 'block';
-
-        const submitBtn = section.querySelector('#btn-submit');
-        submitBtn.style.display = 'none';
-
+      } else {
         const nextBtn = document.createElement('button');
         nextBtn.id = 'btn-next';
         nextBtn.className = 'exercise-option';
@@ -149,11 +221,12 @@ export function renderExercisePage(onNavigate, profile) {
         nextBtn.style.color = 'white';
         nextBtn.style.borderColor = '#0487D2';
         nextBtn.style.justifyContent = 'center';
-        nextBtn.textContent = currentIndex < EXERCISES.length - 1 ? 'Suivant' : 'Terminer';
-        nextBtn.appendChild(createIcon(RefreshCw, { size: 16 }));
-        submitBtn.parentNode.appendChild(nextBtn);
+        nextBtn.style.width = '100%';
+        nextBtn.appendChild(createIconEl(RefreshCw, { size: 16 }));
+        nextBtn.appendChild(document.createTextNode(currentIndex < EXERCISES.length - 1 ? ' Suivant' : ' Terminer'));
+        btnGroup.appendChild(nextBtn);
 
-        nextBtn.addEventListener('click', () => {
+        nextBtn.addEventListener('click', function() {
           if (currentIndex < EXERCISES.length - 1) {
             currentIndex++;
             answered = false;
@@ -162,43 +235,94 @@ export function renderExercisePage(onNavigate, profile) {
             showResults();
           }
         });
-      });
+      }
     }
+
+    updateButtons();
+
+    // Écouter les changements de radio pour activer le bouton (optionnel)
+    optionsContainer.addEventListener('change', function() {
+      // Le bouton Vérifier est toujours présent, pas besoin de l'activer/désactiver
+    });
   }
 
   function showResults() {
-    const percent = Math.round((score / EXERCISES.length) * 100);
-    section.innerHTML = `
-      <div class="exercise-page">
-        <div class="exercise-header">
-          <button class="back-btn back-btn--glass" id="btn-back">
-            ${createIcon(ArrowLeft, { size: 17 }).outerHTML} Retour
-          </button>
-          <h1>Exercices terminés !</h1>
-          <p>Tu as obtenu ${score} / ${EXERCISES.length} (${percent}%).</p>
-        </div>
+    section.innerHTML = '';
 
-        <div class="exercise-card" style="text-align: center;">
-          <div style="font-size: 48px; margin-bottom: 16px;">${percent >= 70 ? '🎉' : '💪'}</div>
-          <h2 style="color: var(--text-h); margin: 0 0 8px 0;">Bravo, ${profile.userName || 'Apprenant'} !</h2>
-          <p style="color: #64748B;">Tu as maîtrisé ${score} temps sur ${EXERCISES.length}.</p>
-          <div style="margin-top: 20px;">
-            <button class="exercise-option" id="btn-retry" style="background: #0487D2; color: white; border-color: #0487D2; justify-content: center; width: 100%;">
-              Recommencer ${createIcon(RefreshCw, { size: 16 }).outerHTML}
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
+    const container = document.createElement('div');
+    container.className = 'exercise-page';
+    section.appendChild(container);
 
-    section.querySelector('#btn-back').addEventListener('click', () => {
+    const header = document.createElement('div');
+    header.className = 'exercise-header';
+    container.appendChild(header);
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'back-btn back-btn--glass';
+    backBtn.id = 'btn-back';
+    backBtn.appendChild(createIconEl(ArrowLeft, { size: 17 }));
+    backBtn.appendChild(document.createTextNode(' Retour'));
+    backBtn.addEventListener('click', () => {
       onNavigate('exercises');
     });
-    section.querySelector('#btn-retry').addEventListener('click', () => {
+    header.appendChild(backBtn);
+
+    const h1 = document.createElement('h1');
+    h1.textContent = 'Exercices terminés !';
+    header.appendChild(h1);
+
+    const p = document.createElement('p');
+    p.textContent = 'Tu as obtenu ' + score + ' / ' + EXERCISES.length + '.';
+    header.appendChild(p);
+
+    const card = document.createElement('div');
+    card.className = 'exercise-card';
+    card.style.textAlign = 'center';
+    container.appendChild(card);
+
+    const emoji = document.createElement('div');
+    emoji.style.fontSize = '48px';
+    emoji.style.marginBottom = '16px';
+    emoji.textContent = (score / EXERCISES.length >= 0.7) ? '🎉' : '💪';
+    card.appendChild(emoji);
+
+    const h2 = document.createElement('h2');
+    h2.style.color = '#08060d';
+    h2.style.margin = '0 0 8px 0';
+    h2.textContent = 'Bravo, ' + (profile.userName || 'Apprenant') + ' !';
+    card.appendChild(h2);
+
+    const p2 = document.createElement('p');
+    p2.style.color = '#64748B';
+    p2.textContent = 'Tu as maîtrisé ' + score + ' temps sur ' + EXERCISES.length + '.';
+    card.appendChild(p2);
+
+    const btnGroup = document.createElement('div');
+    btnGroup.style.marginTop = '20px';
+    card.appendChild(btnGroup);
+
+    const retryBtn = document.createElement('button');
+    retryBtn.id = 'btn-retry';
+    retryBtn.className = 'exercise-option';
+    retryBtn.style.background = '#0487D2';
+    retryBtn.style.color = 'white';
+    retryBtn.style.borderColor = '#0487D2';
+    retryBtn.style.justifyContent = 'center';
+    retryBtn.style.width = '100%';
+    retryBtn.appendChild(createIconEl(RefreshCw, { size: 16 }));
+    retryBtn.appendChild(document.createTextNode(' Recommencer'));
+    btnGroup.appendChild(retryBtn);
+
+    retryBtn.addEventListener('click', function() {
       currentIndex = 0;
       score = 0;
       answered = false;
       renderExercise();
+    });
+
+    backBtn.addEventListener('click', () => {
+      onNavigate('exercises');
     });
   }
 

@@ -13,8 +13,27 @@ import { loadProfile, resetProfile } from './utils/storage.js';
 const appRoot = document.getElementById('app');
 let activeTab = 'home';
 let pendingEntrance = false;
-// État pour les pages de détail
 let detailState = null; // { type: 'module' | 'tense' | 'exercise', ...params }
+
+function safeRender(fn) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error('Erreur de rendu:', err);
+    const section = document.createElement('section');
+    section.className = 'page page--error';
+    section.innerHTML = `
+      <div style="padding: 40px 20px; text-align: center; max-width: 600px; margin: 0 auto;">
+        <h1 style="font-size: 24px; color: #0487D2; margin-bottom: 12px;">Erreur de chargement</h1>
+        <p style="color: #64748B; line-height: 160%;">${err.message}</p>
+        <button onclick="window.goBack()" style="background: #0487D2; color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; margin-top: 20px;">
+          Retour à l'accueil
+        </button>
+      </div>
+    `;
+    return section;
+  }
+}
 
 function renderApp() {
   appRoot.innerHTML = '';
@@ -42,55 +61,90 @@ function renderApp() {
   const main = document.createElement('main');
   main.className = 'app-main';
 
-  // Routes de détail
+  // Routes de détail (prioritaires)
   if (detailState) {
-    if (detailState.type === 'module') {
-      main.appendChild(
-        renderModuleDetailPage(
-          detailState.moduleId,
-          detailState.levelId,
-          detailState.categoryId,
-          navigateTo,
-          profile
-        )
-      );
-    } else if (detailState.type === 'tense') {
-      main.appendChild(
-        renderTenseDetailPage(detailState.tenseId, detailState.groupId, navigateTo)
-      );
-    } else if (detailState.type === 'exercise') {
-      main.appendChild(
-        renderExercisePage(navigateTo, profile)
-      );
+    try {
+      if (detailState.type === 'module') {
+        main.appendChild(
+          renderModuleDetailPage(
+            detailState.moduleId,
+            detailState.levelId,
+            detailState.categoryId,
+            navigateTo,
+            profile
+          )
+        );
+      } else if (detailState.type === 'tense') {
+        main.appendChild(
+          renderTenseDetailPage(detailState.tenseId, detailState.groupId, navigateTo)
+        );
+      } else if (detailState.type === 'exercise') {
+        main.appendChild(renderExercisePage(navigateTo, profile));
+      }
+    } catch (err) {
+      console.error('Erreur route détail:', err);
+      main.appendChild(safeRender(() => {
+        const section = document.createElement('section');
+        section.className = 'page page--error';
+        section.innerHTML = `
+          <div style="padding: 40px 20px; text-align: center; max-width: 600px; margin: 0 auto;">
+            <h1 style="font-size: 24px; color: #0487D2; margin-bottom: 12px;">Erreur de chargement</h1>
+            <p style="color: #64748B;">${err.message}</p>
+            <button onclick="window.goBack()" style="background: #0487D2; color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; margin-top: 20px;">
+              Retour
+            </button>
+          </div>
+        `;
+        return section;
+      }));
     }
     appRoot.appendChild(main);
     appRoot.appendChild(renderBottomNav(activeTab, navigateTo, animateNow));
     return;
   }
 
-  if (activeTab === 'home') {
-    main.appendChild(
-      renderHomePage(
-        navigateTo,
-        profile,
-        () => {
+  // Routes principales
+  try {
+    if (activeTab === 'home') {
+      main.appendChild(
+        renderHomePage(
+          navigateTo,
+          profile,
+          () => {
+            resetProfile();
+            renderApp();
+          },
+          animateNow
+        )
+      );
+    } else if (activeTab === 'tenses') {
+      main.appendChild(renderTensesPage(navigateTo));
+    } else if (activeTab === 'exercises') {
+      main.appendChild(renderExercisesPage(navigateTo, profile));
+    } else if (activeTab === 'progress') {
+      main.appendChild(
+        renderProgressPage(() => {
           resetProfile();
           renderApp();
-        },
-        animateNow
-      )
-    );
-  } else if (activeTab === 'tenses') {
-    main.appendChild(renderTensesPage(navigateTo));
-  } else if (activeTab === 'exercises') {
-    main.appendChild(renderExercisesPage(navigateTo, profile));
-  } else if (activeTab === 'progress') {
-    main.appendChild(
-      renderProgressPage(() => {
-        resetProfile();
-        renderApp();
-      })
-    );
+        })
+      );
+    }
+  } catch (err) {
+    console.error('Erreur route principale:', err);
+    main.appendChild(safeRender(() => {
+      const section = document.createElement('section');
+      section.className = 'page page--error';
+      section.innerHTML = `
+        <div style="padding: 40px 20px; text-align: center; max-width: 600px; margin: 0 auto;">
+          <h1 style="font-size: 24px; color: #0487D2; margin-bottom: 12px;">Erreur de chargement</h1>
+          <p style="color: #64748B;">${err.message}</p>
+          <button onclick="window.goBack()" style="background: #0487D2; color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; margin-top: 20px;">
+            Retour à l'accueil
+          </button>
+        </div>
+      `;
+      return section;
+    }));
   }
 
   appRoot.appendChild(main);
@@ -98,10 +152,9 @@ function renderApp() {
 }
 
 function navigateTo(target) {
-  // Si c'est un objet de navigation détaillée
   if (target && typeof target === 'object') {
     detailState = target;
-    activeTab = 'home'; // garder l'onglet home actif visuellement
+    activeTab = 'home';
     renderApp();
     const mainEl = appRoot.querySelector('.app-main');
     if (mainEl) mainEl.scrollTop = 0;
@@ -129,10 +182,33 @@ function goBack() {
 
 window.goBack = goBack;
 
+// Gestionnaire d'erreurs global pour éviter la page blanche
+window.addEventListener('error', (e) => {
+  console.error('Erreur JS globale:', e.error || e.message);
+  if (appRoot && !appRoot.querySelector('.page--error')) {
+    appRoot.innerHTML = '';
+    const main = document.createElement('main');
+    main.className = 'app-main';
+    main.innerHTML = `
+      <div style="padding: 40px 20px; text-align: center; max-width: 600px; margin: 0 auto;">
+        <h1 style="font-size: 24px; color: #0487D2; margin-bottom: 12px;">Erreur inattendue</h1>
+        <p style="color: #64748B; line-height: 160%;">${e.error ? e.error.message : e.message}</p>
+        <button onclick="window.location.reload()" style="background: #0487D2; color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; margin-top: 20px;">
+          Recharger l'application
+        </button>
+      </div>
+    `;
+    appRoot.appendChild(main);
+    appRoot.appendChild(renderBottomNav('home', navigateTo, false));
+  }
+});
+
 renderApp();
 
 if (import.meta.env.DEV) {
   import('./utils/reviewOverlay.js').then(({ initReviewOverlay }) => {
     initReviewOverlay(() => activeTab);
+  }).catch((err) => {
+    console.warn('reviewOverlay non chargé:', err);
   });
 }
